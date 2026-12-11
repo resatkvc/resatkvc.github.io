@@ -7,13 +7,20 @@
   <meta name="claude:search" content="Bilingual Turkish/English personal portfolio website for a senior test automation engineer. Visitors read about AI-powered test automation, an agentic test pipeline, work experience, filterable open-source GitHub projects, skills and contact links. Clean navy and cobalt design with light/dark theme, a photo badge card and an animated terminal. Also: CV site, resume page, QA engineer portfolio." />
   <meta name="description" content="Reşat Kavcı — LLM, Agentic AI ve MCP tabanlı mimarilerle yazılım test süreçlerini yeniden tasarlayan Senior Test Automation Engineer. Mobil, web, API ve performans test otomasyonu." />
   <meta name="author" content="Reşat Kavcı" />
+  <meta name="copyright" content="© 2026 Reşat Kavcı. Tüm hakları saklıdır." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://resatkvc.github.io/resat-kavci-web-sitesi/" />
   <meta name="keywords" content="AI-Driven Test Automation, AI Test Automation Engineer, Agentic QA, AI-Powered Testing, MCP, LLM, Test Automation, Appium, Selenium, QA Engineer, Reşat Kavcı" />
   <meta name="theme-color" content="#0E1A2B" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://resatkvc.github.io/resat-kavci-web-sitesi/" />
+  <meta property="og:site_name" content="Reşat Kavcı" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="Reşat Kavcı — Senior Test Automation Engineer" />
   <meta property="og:description" content="AI-powered test automation: LLM, AI Agents & MCP. Mobile, Web, API & Performance testing." />
-  <meta property="og:image" content="assets/img/resat-kavci.jpg" />
+  <meta property="og:image" content="https://resatkvc.github.io/resat-kavci-web-sitesi/assets/img/resat-kavci.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -39,6 +46,8 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Reşat Kavcı",
+    "url": "https://resatkvc.github.io/resat-kavci-web-sitesi/",
+    "image": "https://resatkvc.github.io/resat-kavci-web-sitesi/assets/img/resat-kavci.jpg",
     "jobTitle": "Senior Test Automation Engineer",
     "knowsAbout": ["AI-Driven Test Automation", "Agentic QA", "Model Context Protocol", "LLM", "Mobile Test Automation", "API Testing", "Performance Testing"],
     "telephone": "+90 538 577 86 10",
@@ -268,10 +277,10 @@
         <header class="section-head reveal">
           <p class="kicker mono">02 — <span data-i18n="pipe.kicker">Yaklaşım</span></p>
           <h2 class="section-title" data-i18n-html="pipe.title">Agentic test hattı: <em>keşiften</em> düzeltmeye.</h2>
-          <p class="section-lead" data-i18n="pipe.lead">iyzico'da tasarladığım LLM + AI Agent + MCP mimarisi, test sürecinin her adımını uçtan uca birbirine bağlıyor. ScoutTest bu yaklaşımın üzerine kurulu.</p>
+          <p class="section-lead" data-i18n="pipe.lead">LLM + AI Agent + MCP mimarisi; Android, iOS, web, Smart TV, API ve performans testlerini tek bir akışta birleştiriyor. Agent komut verir, MCP araçları çalıştırır, sonuçlar raporlanır ve kırılan testler kendini onarır.</p>
         </header>
 
-        <div class="arch reveal" id="arch" aria-label="AI Agent, MCP Server ve test edilen cihazlar arasındaki akışın animasyonu">
+        <div class="arch reveal" id="arch" aria-label="AI Agent, MCP Server, test edilen platformlar ve raporlama arasındaki akışın animasyonu">
           <div class="arch-node arch-agent">
             <span class="arch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
             <h3>AI Agent</h3>
@@ -279,26 +288,35 @@
             <p class="arch-log mono"><span class="arch-caret">›</span> <span id="archLog" data-i18n="arch.log1">ekranları keşfediyor</span></p>
           </div>
 
-          <div class="arch-link" aria-hidden="true"><i></i></div>
+          <div class="arch-link" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></div>
 
           <div class="arch-node arch-mcp">
-            <span class="arch-ic mcp"><img src="assets/icons/modelcontextprotocol.svg" alt="" width="22" height="22" /></span>
+            <span class="arch-ic mcp"><img src="assets/icons/modelcontextprotocol-w.svg" alt="" width="22" height="22" /></span>
             <h3>MCP Server</h3>
             <p class="arch-sub mono">Model Context Protocol</p>
             <ul class="arch-tools mono">
-              <li>mobile.tap()</li>
+              <li>android.tap()</li>
+              <li>ios.swipe()</li>
               <li>web.navigate()</li>
               <li>tv.remote()</li>
               <li>api.request()</li>
+              <li>load.run()</li>
             </ul>
           </div>
 
-          <div class="arch-link" aria-hidden="true"><i></i></div>
+          <div class="arch-link" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></div>
+
+          <svg class="arch-fan" id="archFan" aria-hidden="true"></svg>
 
           <div class="arch-devices">
             <div class="dev" data-dev>
-              <div class="dev-art phone"><span class="tap"></span><i></i><i></i><i></i></div>
-              <div class="dev-meta"><strong data-i18n="arch.mobile">Mobil</strong><small>Android · iOS</small></div>
+              <div class="dev-art phone"><img class="dev-logo" src="assets/icons/android-w.svg" alt="" /><span class="tap"></span><i></i><i></i></div>
+              <div class="dev-meta"><strong>Android</strong><small>Appium · UiAutomator2</small></div>
+              <span class="dev-st"><b></b></span>
+            </div>
+            <div class="dev" data-dev>
+              <div class="dev-art phone ios"><span class="notch"></span><img class="dev-logo" src="assets/icons/apple-w.svg" alt="" /><span class="tap"></span><i></i><i></i></div>
+              <div class="dev-meta"><strong>iOS</strong><small>Appium · XCUITest</small></div>
               <span class="dev-st"><b></b></span>
             </div>
             <div class="dev" data-dev>
@@ -307,14 +325,28 @@
               <span class="dev-st"><b></b></span>
             </div>
             <div class="dev" data-dev>
-              <div class="dev-art tv"><span class="scr"><i></i><i></i></span><span class="stand"></span></div>
+              <div class="dev-art tv"><span class="scr"><i></i><i></i><i></i></span><span class="stand"></span></div>
               <div class="dev-meta"><strong>Smart TV</strong><small data-i18n="arch.tvSub">TV uygulamaları</small></div>
               <span class="dev-st"><b></b></span>
             </div>
             <div class="dev" data-dev>
-              <div class="dev-art api mono"><span>GET /v1</span><span class="ok">200 OK</span></div>
+              <div class="dev-art api mono"><span>POST /pay</span><span class="ok">200 OK</span></div>
               <div class="dev-meta"><strong>API</strong><small>Karate · REST</small></div>
               <span class="dev-st"><b></b></span>
+            </div>
+            <div class="dev" data-dev>
+              <div class="dev-art perf"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="dev-meta"><strong data-i18n="proj.f.perf">Performans</strong><small>k6 · JMeter</small></div>
+              <span class="dev-st"><b></b></span>
+            </div>
+          </div>
+
+          <div class="arch-report">
+            <div class="arch-loop" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="arch-report-body">
+              <span class="arch-report-title"><b>↺</b> <span data-i18n="arch.report">Raporlama & self-healing döngüsü</span></span>
+              <span class="arch-chips mono"><i>Allure</i><i>Xray</i><i>Jira</i><i>Grafana</i><i>Jenkins</i></span>
+              <span class="arch-count mono"><span class="ok">✓</span> <b id="archPassed">0</b>/6 <span data-i18n="arch.passed">platform geçti</span></span>
             </div>
           </div>
         </div>
@@ -764,9 +796,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <p class="mono footer-pass"><span class="ok">✓</span> <span data-i18n="footer.pass">tüm kontroller geçti</span></p>
       <p class="footer-copy">© <span id="year">2026</span> Reşat Kavcı · <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></p>
-      <span aria-hidden="true"></span>
     </div>
   </footer>
 

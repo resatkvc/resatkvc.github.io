@@ -331,28 +331,83 @@
   if (arch) {
     var devs = $$('[data-dev]', arch);
     var tools = $$('.arch-tools li', arch);
-    var archLog = $('#archLog');
-    var logKeys = ['arch.log1', 'arch.log2', 'arch.log3', 'arch.log4'];
-    var ai = 0, archTimer = null;
+    var chipsR = $$('.arch-chips i', arch);
+    var fan = $('#archFan'), mcpNode = $('.arch-mcp', arch);
+    var archLog = $('#archLog'), archPassed = $('#archPassed');
+    var logKeys = ['arch.log1', 'arch.log2', 'arch.log3', 'arch.log3', 'arch.log5', 'arch.log6'];
+    var ai = 0, passed = 0, archTimer = null;
+    var SVGNS = 'http://www.w3.org/2000/svg';
+
+    // MCP'den her platforma ayrı, kıvrımlı bir hat çiz
+    function drawFan() {
+      if (!fan || getComputedStyle(fan).display === 'none') return;
+      var r = fan.getBoundingClientRect(), m = mcpNode.getBoundingClientRect();
+      var w = r.width, h = r.height;
+      if (!w || !h) return;
+      var y0 = m.top + m.height / 2 - r.top;
+      fan.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      var old = $$('.fan-line', fan).map(function (g) { return g.getAttribute('class'); });
+      fan.innerHTML = '';
+      devs.forEach(function (d, i) {
+        var dr = d.getBoundingClientRect();
+        var y1 = dr.top + dr.height / 2 - r.top;
+        var path = 'M0 ' + y0 + ' C ' + (w * 0.55) + ' ' + y0 + ', ' + (w * 0.45) + ' ' + y1 + ', ' + w + ' ' + y1;
+        var g = document.createElementNS(SVGNS, 'g');
+        g.setAttribute('class', old[i] || 'fan-line');
+        var id = 'fanp' + i;
+        g.innerHTML =
+          '<path id="' + id + '" class="fan-base" d="' + path + '"/>' +
+          '<path class="fan-flow" d="' + path + '"/>' +
+          (reduceMotion ? '' :
+          '<circle class="fan-dot" r="3.5"><animateMotion dur="1.8s" begin="-' + (i * 0.3) + 's" repeatCount="indefinite"><mpath href="#' + id + '"/></animateMotion></circle>');
+        fan.appendChild(g);
+      });
+    }
+    function fanLine(i) { return $$('.fan-line', fan)[i]; }
+
     function archStep() {
       var i = ai % devs.length;
-      if (i === 0) devs.forEach(function (d) { d.classList.remove('is-pass', 'is-run'); });
-      tools.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
-      devs[i].classList.add('is-run');
+      tools.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      devs.forEach(function (d, k) { d.classList.toggle('is-run', k === i); });
+      $$('.fan-line', fan).forEach(function (g, k) { g.classList.toggle('is-run', k === i); });
       archLog.textContent = t(logKeys[i]);
-      setTimeout(function () { devs[i].classList.remove('is-run'); devs[i].classList.add('is-pass'); }, 1100);
+      setTimeout(function () {
+        var d = devs[i];
+        d.classList.remove('is-run');
+        if (fanLine(i)) fanLine(i).classList.remove('is-run');
+        if (!d.classList.contains('is-pass')) {
+          passed++; archPassed.textContent = String(passed);
+        }
+        // Geçen platform renkli (yeşil) kalır
+        d.classList.add('is-pass');
+        if (fanLine(i)) fanLine(i).classList.add('is-pass');
+        var c = chipsR[i % chipsR.length];
+        c.classList.remove('is-hit'); void c.offsetWidth; c.classList.add('is-hit');
+        arch.classList.toggle('is-all', passed === devs.length);
+      }, 1000);
       ai++;
     }
+
+    drawFan();
+    if ('ResizeObserver' in window) { var fanRO = new ResizeObserver(drawFan); fanRO.observe(arch); }
+    window.addEventListener('resize', drawFan);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawFan);
+
     if (reduceMotion) {
       devs.forEach(function (d) { d.classList.add('is-pass'); });
+      $$('.fan-line', fan).forEach(function (g) { g.classList.add('is-pass'); });
+      archPassed.textContent = String(devs.length);
+      arch.classList.add('is-all');
     } else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
+      var archObs = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
-          if (!archTimer) { archStep(); archTimer = setInterval(archStep, 1700); }
+          drawFan();
+          if (!archTimer) { archStep(); archTimer = setInterval(archStep, 1600); }
         } else if (archTimer) {
           clearInterval(archTimer); archTimer = null;
         }
-      }, { threshold: 0.2 }).observe(arch);
+      }, { threshold: 0.2 });
+      archObs.observe(arch);
     }
   }
 

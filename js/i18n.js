@@ -57,12 +57,16 @@ window.I18N_EN = {
 
   'pipe.kicker': 'Approach',
   'pipe.title': 'An agentic test pipeline: from <em>exploration</em> to remediation.',
-  'pipe.lead': 'The LLM + AI Agent + MCP architecture I designed at iyzico connects every step of the testing process end to end. ScoutTest is built on this approach.',
+  'pipe.lead': 'An LLM + AI Agent + MCP architecture that unifies Android, iOS, web, Smart TV, API and performance testing in a single flow. The agent issues commands, MCP tools execute them, results are reported and broken tests heal themselves.',
   'arch.log1': 'exploring screens',
   'arch.log2': 'generating scenarios',
   'arch.log3': 'running tests',
   'arch.log4': 'analysing failures',
   'arch.mobile': 'Mobile',
+  'arch.log5': 'validating APIs',
+  'arch.log6': 'running load tests',
+  'arch.report': 'Reporting & self-healing loop',
+  'arch.passed': 'platforms passed',
   'arch.tvSub': 'TV apps',
   'pipe.1.t': 'Explore',
   'pipe.1.d': 'The agent navigates the app on its own and maps its screens and flows.',
@@ -165,12 +169,13 @@ window.I18N_EN = {
   'contact.wa': 'Send a message',
   'contact.copied': 'Email copied ✓',
 
-  'footer.pass': 'all checks passed',
   'footer.rights': 'All rights reserved.',
   'footer.top': 'Back to top ↑'
 };
 
 window.I18N_TR_EXTRA = {
+  'arch.log5': 'API\'leri doğruluyor',
+  'arch.log6': 'yük testi koşuyor',
   'arch.log2': 'senaryo üretiyor',
   'arch.log3': 'testleri koşuyor',
   'arch.log4': 'hataları analiz ediyor',

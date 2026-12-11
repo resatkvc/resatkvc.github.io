@@ -1090,3 +1090,193 @@ html[lang='en'] .pill-toggle [data-lang='en'] { background: var(--ink); color: v
 .stat.is-counting .stat-chips i:nth-child(2) { transition-delay: 0.9s; }
 .stat.is-counting .stat-chips i:nth-child(3) { transition-delay: 1.6s; }
 .stat.is-counting .stat-chips i:nth-child(4) { transition-delay: 2.3s; }
+
+/* Footer: yalnızca ortada telif yazısı */
+.footer-inner { display: flex; justify-content: center; }
+.footer-copy { text-align: center; }
+
+/* =========================================================
+   Mimari v2: 6 platform, çift yönlü akış, raporlama döngüsü
+   ========================================================= */
+.arch { grid-template-columns: minmax(0, 0.9fr) 60px minmax(0, 0.9fr) 60px minmax(0, 2.1fr); row-gap: 0; }
+.arch-devices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dev { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+.dev-meta strong { font-size: 14px; }
+.dev-meta small { font-size: 11px; }
+.dev-art { width: 100%; height: 50px; justify-items: start; }
+.arch-tools { gap: 3px; }
+.arch-tools li { padding: 3px 8px; }
+
+/* Çift şeritli hat: mavi komutlar ileri, yeşil sonuçlar geri */
+.arch-link { height: 14px; background: none; animation: none; }
+.arch-link::before, .arch-link::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 2px; background-size: 24px 2px; animation: flow 0.8s linear infinite;
+}
+.arch-link::before { top: 2px; background-image: repeating-linear-gradient(90deg, rgba(143, 169, 255, 0.5) 0 6px, transparent 6px 12px); }
+.arch-link::after { bottom: 2px; background-image: repeating-linear-gradient(90deg, rgba(61, 220, 132, 0.45) 0 6px, transparent 6px 12px); animation-direction: reverse; }
+.arch-link i { width: 7px; height: 7px; margin-top: 0; top: -0.5px; animation: packet 1.8s linear infinite; }
+.arch-link i.f:nth-child(2) { animation-delay: 0.6s; }
+.arch-link i.f:nth-child(3) { animation-delay: 1.2s; }
+.arch-link i.b { top: auto; bottom: -0.5px; background: #3ddc84; box-shadow: 0 0 10px 2px rgba(61, 220, 132, 0.7); animation-name: packetback; animation-duration: 2.2s; }
+.arch-link i.b:nth-child(5) { animation-delay: 1.1s; }
+@keyframes packet { from { left: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { left: calc(100% - 7px); opacity: 0; } }
+@keyframes packetback { from { left: calc(100% - 7px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { left: 0; opacity: 0; } }
+
+/* iOS ve Android telefon çizimleri */
+.phone { position: relative; justify-content: flex-end; padding-bottom: 6px; }
+.phone .dev-logo { width: 13px; height: 13px; margin: 0 auto 4px; opacity: 0.9; }
+.phone.ios { border-radius: 9px; }
+.notch { position: absolute; top: 3px; left: 50%; width: 12px; height: 3px; margin-left: -6px; border-radius: 3px; background: rgba(238, 242, 248, 0.7); }
+.tv .scr i:nth-child(3) { display: block; }
+.dev.is-run .tv .scr i:nth-child(2) { background: #8fa9ff; transition-delay: 0.4s; }
+
+/* Performans: dalgalanan çubuklar */
+.perf { display: flex; align-items: flex-end; gap: 4px; height: 44px; padding: 0 2px; border-bottom: 1.5px solid rgba(238, 242, 248, 0.5); }
+.perf i { width: 8px; border-radius: 2px 2px 0 0; background: rgba(238, 242, 248, 0.3); height: 30%; transition: height 0.4s var(--ease), background-color 0.3s; }
+.perf i:nth-child(2) { height: 55%; } .perf i:nth-child(3) { height: 40%; } .perf i:nth-child(4) { height: 70%; } .perf i:nth-child(5) { height: 45%; }
+.dev.is-run .perf i { background: #8fa9ff; animation: load 0.5s ease-in-out infinite alternate; }
+.dev.is-run .perf i:nth-child(2n) { animation-delay: 0.15s; }
+.dev.is-run .perf i:nth-child(3n) { animation-delay: 0.3s; }
+.dev.is-pass .perf i { background: rgba(61, 220, 132, 0.7); }
+@keyframes load { from { height: 20%; } to { height: 95%; } }
+
+/* Raporlama & self-healing bandı */
+.arch-report { grid-column: 1 / -1; margin-top: 18px; }
+.arch-loop {
+  position: relative; height: 26px; margin: 0 6% 8px;
+  border: 2px dashed rgba(61, 220, 132, 0.35); border-top: 0; border-radius: 0 0 18px 18px;
+}
+.arch-loop i {
+  position: absolute; bottom: -4.5px; width: 7px; height: 7px; border-radius: 50%; background: #3ddc84;
+  box-shadow: 0 0 10px 2px rgba(61, 220, 132, 0.7); animation: loopback 3s linear infinite;
+}
+.arch-loop i:nth-child(2) { animation-delay: 1s; } .arch-loop i:nth-child(3) { animation-delay: 2s; }
+@keyframes loopback { from { left: 100%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: 0; opacity: 0; } }
+.arch-report-body {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.arch-report-title { font-weight: 600; font-size: 14.5px; }
+.arch-report-title b { color: #3ddc84; display: inline-block; animation: spin 3s linear infinite; }
+.arch-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.arch-chips i {
+  font-style: normal; font-size: 11.5px; padding: 4px 10px; border-radius: 7px;
+  color: rgba(238, 242, 248, 0.65); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.arch-chips i.is-hit { animation: hit 1s var(--ease); }
+@keyframes hit { 0% { background: rgba(61, 220, 132, 0.35); border-color: #3ddc84; color: #fff; transform: translateY(-2px); } 100% { background: transparent; } }
+.arch-count { font-size: 13px; color: rgba(238, 242, 248, 0.75); }
+.arch-count b { color: #fff; font-size: 15px; }
+.arch-count .ok { color: #3ddc84; }
+.arch.is-all .arch-report-body { border-color: rgba(61, 220, 132, 0.5); box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.1); }
+
+@media (max-width: 1080px) {
+  .arch { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
+  .arch > .arch-link:nth-of-type(4) { height: 36px; width: 14px; }
+  .arch > .arch-link:nth-of-type(4)::before, .arch > .arch-link:nth-of-type(4)::after {
+    left: auto; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background-size: 2px 24px; animation-name: flowv;
+  }
+  .arch > .arch-link:nth-of-type(4)::before { left: 2px; background-image: repeating-linear-gradient(180deg, rgba(143, 169, 255, 0.5) 0 6px, transparent 6px 12px); }
+  .arch > .arch-link:nth-of-type(4)::after { right: 2px; background-image: repeating-linear-gradient(180deg, rgba(61, 220, 132, 0.45) 0 6px, transparent 6px 12px); }
+  .arch > .arch-link:nth-of-type(4) i { left: 0; margin: 0; animation-name: packetv; }
+  .arch > .arch-link:nth-of-type(4) i.b { left: auto; right: 0; bottom: auto; animation-name: packetvback; }
+  .arch-loop { display: none; }
+}
+@keyframes packetv { from { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { top: calc(100% - 7px); opacity: 0; } }
+@keyframes packetvback { from { top: calc(100% - 7px); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { top: 0; opacity: 0; } }
+@media (max-width: 640px) {
+  .arch > .arch-link { height: 32px; width: 14px; }
+  .arch > .arch-link::before, .arch > .arch-link::after { left: auto; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background-size: 2px 24px; animation-name: flowv; }
+  .arch > .arch-link::before { left: 2px; background-image: repeating-linear-gradient(180deg, rgba(143, 169, 255, 0.5) 0 6px, transparent 6px 12px); }
+  .arch > .arch-link::after { right: 2px; background-image: repeating-linear-gradient(180deg, rgba(61, 220, 132, 0.45) 0 6px, transparent 6px 12px); }
+  .arch > .arch-link i { left: 0; margin: 0; animation-name: packetv; }
+  .arch > .arch-link i.b { left: auto; right: 0; bottom: auto; animation-name: packetvback; }
+  .arch-devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arch-report-body { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch-link::before, .arch-link::after, .arch-loop i, .arch-report-title b, .dev.is-run .perf i { animation: none; }
+}
+
+/* Mimari v2 düzeltmeleri: çizim boyutları + mobil tek sütun */
+.dev-art.phone { width: 30px; height: 50px; }
+.dev-art.browser { width: 66px; height: 44px; }
+.dev-art.tv { width: auto; height: 50px; }
+.dev-art.api { width: 84px; height: 44px; }
+.dev-art.perf { width: 66px; height: 44px; }
+.arch { grid-template-columns: minmax(0, 0.9fr) 72px minmax(0, 0.9fr) 72px minmax(0, 2.1fr); }
+@media (max-width: 1080px) { .arch { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .arch { grid-template-columns: minmax(0, 1fr); }
+  .arch > .arch-link { justify-self: center; margin: 6px auto; }
+}
+
+/* =========================================================
+   Mimari v3: MCP'den her platforma ayrı akış hattı (yelpaze)
+   ========================================================= */
+@media (min-width: 1081px) {
+  .arch { position: relative; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) minmax(90px, 0.7fr) minmax(0, 1.25fr); }
+  .arch > .arch-link:nth-of-type(4) { display: none; }
+  .arch-fan { display: block; align-self: stretch; width: 100%; height: 100%; overflow: visible; }
+  .arch-devices { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .arch-devices .dev { flex-direction: row; align-items: center; gap: 12px; padding: 8px 40px 8px 10px; min-height: 58px; }
+  .arch-devices .dev-art { zoom: 0.68; flex: none; width: 96px; justify-items: center; }
+  .arch-devices .dev-st { top: 50%; margin-top: -9px; right: 12px; }
+}
+@media (max-width: 1080px) { .arch-fan { display: none; } }
+
+.fan-base { fill: none; stroke: rgba(143, 169, 255, 0.16); stroke-width: 2; }
+.fan-flow {
+  fill: none; stroke: rgba(143, 169, 255, 0.45); stroke-width: 2; stroke-dasharray: 6 8;
+  animation: fanflow 1s linear infinite; transition: stroke 0.3s, stroke-width 0.3s;
+}
+@keyframes fanflow { to { stroke-dashoffset: -28; } }
+.fan-dot { fill: #8fa9ff; filter: drop-shadow(0 0 4px rgba(124, 155, 255, 0.9)); }
+.fan-back { fill: #3ddc84; opacity: 0; filter: drop-shadow(0 0 4px rgba(61, 220, 132, 0.9)); transition: opacity 0.3s; }
+.fan-line.is-run .fan-flow { stroke: #8fa9ff; stroke-width: 2.6; animation-duration: 0.45s; }
+.fan-line.is-run .fan-dot { fill: #fff; }
+.fan-line.is-pass .fan-flow { stroke: rgba(61, 220, 132, 0.55); }
+.fan-line.is-pass .fan-base { stroke: rgba(61, 220, 132, 0.15); }
+.fan-line.is-pass .fan-back { opacity: 1; }
+
+/* Geçen platform renkli kalır */
+.dev.is-pass {
+  border-color: rgba(61, 220, 132, 0.5);
+  background: linear-gradient(135deg, rgba(61, 220, 132, 0.16), rgba(61, 220, 132, 0.04));
+}
+.dev.is-pass .phone, .dev.is-pass .browser, .dev.is-pass .tv .scr { border-color: rgba(159, 240, 194, 0.85); }
+.dev.is-pass .phone i, .dev.is-pass .browser i, .dev.is-pass .tv .scr i { background: rgba(61, 220, 132, 0.45); }
+.dev.is-pass .browser .bar { border-color: rgba(159, 240, 194, 0.7); }
+.dev.is-pass .tv .stand { background: rgba(159, 240, 194, 0.8); }
+.dev.is-pass .api { border-color: rgba(61, 220, 132, 0.45); }
+.dev.is-pass .dev-meta small { color: rgba(159, 240, 194, 0.75); }
+.dev.is-run { background: rgba(43, 92, 255, 0.16); }
+@media (prefers-reduced-motion: reduce) { .fan-flow { animation: none; } }
+@media (min-width: 1081px) {
+  .arch-devices .dev { display: grid; grid-template-columns: 66px minmax(0, 1fr); }
+  .arch-devices .dev-art { width: auto; justify-self: center; }
+  .arch-devices .dev-art.phone { width: 30px; }
+  .arch-devices .dev-art.browser, .arch-devices .dev-art.perf { width: 66px; }
+  .arch-devices .dev-art.api { width: 84px; }
+}
+
+/* Mobil taşma düzeltmesi: grid sütunları içerik yüzünden genişlemesin */
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project, .skill-group, .focus-card, .job-main, .edu-item { min-width: 0; }
+.mini-term { max-width: 100%; }
+@media (max-width: 1080px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .projects { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tek şeritli akış: yalnızca tek çizgi ve tek renk paketler */
+.arch-link::after { display: none !important; }
+.arch-link::before { top: 6px !important; bottom: auto !important; }
+.arch-link i.f { top: 3.5px; }
+.fan-line.is-pass .fan-dot { fill: #3ddc84; filter: drop-shadow(0 0 4px rgba(61, 220, 132, 0.9)); }
+@media (max-width: 1080px) {
+  .arch > .arch-link:nth-of-type(4)::before { left: 6px !important; right: auto !important; top: 0 !important; bottom: 0 !important; }
+  .arch > .arch-link:nth-of-type(4) i.f { left: 3.5px; top: 0; }
+}
+@media (max-width: 640px) {
+  .arch > .arch-link::before { left: 6px !important; right: auto !important; top: 0 !important; bottom: 0 !important; }
+  .arch > .arch-link i.f { left: 3.5px; top: 0; }
+}
