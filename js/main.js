@@ -367,6 +367,12 @@
 
     function archStep() {
       var i = ai % devs.length;
+      if (i === 0) {
+        devs.forEach(function (d) { d.classList.remove('is-done'); });
+        $$('.fan-line', fan).forEach(function (g) { g.classList.remove('is-pass'); });
+        passed = 0; archPassed.textContent = '0';
+        arch.classList.remove('is-all');
+      }
       tools.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
       devs.forEach(function (d, k) { d.classList.toggle('is-run', k === i); });
       $$('.fan-line', fan).forEach(function (g, k) { g.classList.toggle('is-run', k === i); });
@@ -375,11 +381,9 @@
         var d = devs[i];
         d.classList.remove('is-run');
         if (fanLine(i)) fanLine(i).classList.remove('is-run');
-        if (!d.classList.contains('is-pass')) {
-          passed++; archPassed.textContent = String(passed);
-        }
-        // Geçen platform renkli (yeşil) kalır
-        d.classList.add('is-pass');
+        passed++; archPassed.textContent = String(passed);
+        // Geçen platform: onay tiki ve ona giden akış çizgisi yeşil olur (kutu değişmez)
+        d.classList.add('is-done');
         if (fanLine(i)) fanLine(i).classList.add('is-pass');
         var c = chipsR[i % chipsR.length];
         c.classList.remove('is-hit'); void c.offsetWidth; c.classList.add('is-hit');
@@ -394,7 +398,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawFan);
 
     if (reduceMotion) {
-      devs.forEach(function (d) { d.classList.add('is-pass'); });
+      devs.forEach(function (d) { d.classList.add('is-done'); });
       $$('.fan-line', fan).forEach(function (g) { g.classList.add('is-pass'); });
       archPassed.textContent = String(devs.length);
       arch.classList.add('is-all');

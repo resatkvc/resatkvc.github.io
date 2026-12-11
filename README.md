@@ -2,7 +2,7 @@
 
 **Senior Test Automation Engineer · AI-Driven Testing**
 
-🌐 **Canlı site:** https://resatkvc.github.io/resat-kavci-web-sitesi/
+🌐 **Canlı site:** https://resatkvc.github.io/portfolio/
 
 LLM, AI Agent ve MCP tabanlı mimarilerle yazılım test süreçlerini yeniden tasarlayan bir test otomasyon mühendisinin kişisel portfolyo sitesi. Türkçe ve İngilizce olarak hazırlanmıştır.
 

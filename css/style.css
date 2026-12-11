@@ -1280,3 +1280,15 @@ html[lang='en'] .pill-toggle [data-lang='en'] { background: var(--ink); color: v
   .arch > .arch-link::before { left: 6px !important; right: auto !important; top: 0 !important; bottom: 0 !important; }
   .arch > .arch-link i.f { left: 3.5px; top: 0; }
 }
+
+/* Geçen platform: yalnızca küçük yeşil tik kalır (kutu normale döner) */
+.dev.is-done .dev-st { border: 0; background: #3ddc84; }
+.dev.is-done .dev-st b { position: absolute; left: 6px; top: 3px; width: 5px; height: 9px; border: solid #0e1a2b; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dev.is-run .dev-st { background: none; border: 1.5px solid #8fa9ff; border-right-color: transparent; }
+.dev.is-run .dev-st b { display: none; }
+.dev { transition: border-color 0.5s, background-color 0.5s, box-shadow 0.3s; }
+
+/* Yalnızca onay tikleri yeşil: bant çerçevesi ve çip vurgusu nötr/mavi */
+.arch.is-all .arch-report-body { border-color: rgba(255, 255, 255, 0.1); box-shadow: none; }
+.arch-chips i.is-hit { animation: hitblue 1s var(--ease); }
+@keyframes hitblue { 0% { background: rgba(43, 92, 255, 0.35); border-color: #8fa9ff; color: #fff; transform: translateY(-2px); } 100% { background: transparent; } }
