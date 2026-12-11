@@ -158,6 +158,7 @@ window.I18N_EN = {
   'cert.java': 'Java for Test Engineers',
   'cert.lead': 'Meeting Management · Effective Communication · People Management',
 
+  'game.btn': 'Mini Games',
   'contact.kicker': 'Contact',
   'contact.title': "Let's rethink your testing <em>together</em>.",
   'contact.lead': "If you'd like to talk about test automation, AI-powered test architectures or building a QA team, I'm one message away.",

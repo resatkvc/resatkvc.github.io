@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://resatkvc.github.io/portfolio/sitemap.xml
+Sitemap: https://resatkvc.github.io/sitemap.xml
