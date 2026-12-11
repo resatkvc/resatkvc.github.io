@@ -115,7 +115,8 @@
   function runCounter(el) {
     var to = +el.dataset.to, sep = el.dataset.format === '1';
     if (reduceMotion) { el.textContent = formatNum(to, sep); return; }
-    var start = performance.now(), dur = 1400;
+    var start = performance.now(), dur = 3200;
+    var box = el.closest('.stat'); if (box) box.classList.add('is-counting');
     (function tick(now) {
       var p = Math.min((now - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
@@ -136,16 +137,29 @@
 
   /* ---------- Hero terminali: agent koşumu ---------- */
   var steps = $$('#termBody [data-step]');
+  var termSum = $('#termSum');
   function runTerminal() {
-    if (reduceMotion) { steps.forEach(function (s) { s.className = 'is-done'; }); return; }
+    if (reduceMotion) {
+      steps.forEach(function (s) { s.className = 'is-done'; });
+      termSum.classList.add('is-on');
+      return;
+    }
     var i = 0;
-    steps.forEach(function (s) { s.className = ''; });
+    steps.forEach(function (s) { s.className = ''; $('small', s).textContent = ''; });
+    termSum.classList.remove('is-on');
     (function next() {
-      if (i > 0) steps[i - 1].className = 'is-done';
-      if (i >= steps.length) { setTimeout(runTerminal, 3200); return; }
+      if (i > 0) {
+        steps[i - 1].className = 'is-done';
+        $('small', steps[i - 1]).textContent = (12 + Math.floor(Math.random() * 40)) + 'ms';
+      }
+      if (i >= steps.length) {
+        termSum.classList.add('is-on');
+        setTimeout(runTerminal, 4200);
+        return;
+      }
       steps[i].className = 'is-running';
       i++;
-      setTimeout(next, 700 + Math.random() * 600);
+      setTimeout(next, 650 + Math.random() * 550);
     })();
   }
   setTimeout(runTerminal, 600);
@@ -191,22 +205,49 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
   }
-  var copyBtn = $('#copyEmail');
-  copyBtn.addEventListener('click', function () {
-    var email = copyBtn.dataset.email;
-    var done = function () { showToast(t('contact.copied')); };
+  function copyText(text, msgKey) {
+    var done = function () { showToast(t(msgKey)); };
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(email).then(done, function () { window.location.href = 'mailto:' + email; });
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
-      var ta = document.createElement('textarea');
-      ta.value = email; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { window.location.href = 'mailto:' + email; }
-      ta.remove();
+      fallbackCopy(text, done);
     }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { if (document.execCommand('copy')) done(); } catch (e) {}
+    ta.remove();
+  }
+  $$('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.dataset.copy, btn.dataset.msg || 'contact.copied');
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+    });
   });
 
   /* ---------- Başlıkta dönen kelime ---------- */
   var wordIdx = 0;
+  // Başlık her kelimede doğal akar; ama alanın yüksekliği en uzun
+  // haline göre sabitlenir, böylece alttaki metin ve butonlar kıpırdamaz.
+  function lockRotWidth() {
+    var title = $('#heroTitle');
+    var em = $('#heroTitle .rot');
+    var words = t('hero.words');
+    if (!title || !em || !words) return;
+    var current = em.textContent;
+    title.style.minHeight = '';
+    var max = 0;
+    words.forEach(function (w) { em.textContent = w; max = Math.max(max, title.getBoundingClientRect().height); });
+    em.textContent = current;
+    title.style.minHeight = Math.ceil(max) + 'px';
+  }
+  lockRotWidth();
+  window.addEventListener('resize', lockRotWidth);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockRotWidth);
+  $('#langToggle').addEventListener('click', function () { wordIdx = 0; lockRotWidth(); });
   if (!reduceMotion) {
     setInterval(function () {
       var em = $('#heroTitle .rot');
@@ -240,14 +281,14 @@
     });
 
     /* Rozet kartı 3D eğim + terminal paralaks */
-    var visual = $('.hero-visual'), badge = $('.badge'), term = $('.terminal');
+    var visual = $('.hero-visual'), badge = $('#portrait'), term = $('.terminal');
     visual.addEventListener('pointermove', function (e) {
       var r = visual.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5;
       var y = (e.clientY - r.top) / r.height - 0.5;
       badge.classList.add('is-tilting');
-      badge.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 10) + 'deg) rotate(1deg)';
-      term.style.transform = 'translate(' + (x * -14) + 'px,' + (y * -10) + 'px) rotate(-1.5deg)';
+      badge.style.transform = 'rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+      term.style.transform = 'translate(' + (x * -16) + 'px,' + (y * -12) + 'px)';
     });
     visual.addEventListener('pointerleave', function () {
       badge.classList.remove('is-tilting');
@@ -256,7 +297,7 @@
     });
 
     /* Kartlarda imleci izleyen ışık */
-    $$('.focus-card, .project, .skill-group, .pipe-step, .edu-item').forEach(function (card) {
+    $$('.focus-card, .project, .skill-group, .pipe-step, .edu-item, .stat').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
         card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -284,6 +325,52 @@
   window.addEventListener('scroll', updateTimeline, { passive: true });
   window.addEventListener('resize', updateTimeline);
   updateTimeline();
+
+  /* ---------- Mimari görsel: Agent → MCP → cihazlar ---------- */
+  var arch = $('#arch');
+  if (arch) {
+    var devs = $$('[data-dev]', arch);
+    var tools = $$('.arch-tools li', arch);
+    var archLog = $('#archLog');
+    var logKeys = ['arch.log1', 'arch.log2', 'arch.log3', 'arch.log4'];
+    var ai = 0, archTimer = null;
+    function archStep() {
+      var i = ai % devs.length;
+      if (i === 0) devs.forEach(function (d) { d.classList.remove('is-pass', 'is-run'); });
+      tools.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+      devs[i].classList.add('is-run');
+      archLog.textContent = t(logKeys[i]);
+      setTimeout(function () { devs[i].classList.remove('is-run'); devs[i].classList.add('is-pass'); }, 1100);
+      ai++;
+    }
+    if (reduceMotion) {
+      devs.forEach(function (d) { d.classList.add('is-pass'); });
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          if (!archTimer) { archStep(); archTimer = setInterval(archStep, 1700); }
+        } else if (archTimer) {
+          clearInterval(archTimer); archTimer = null;
+        }
+      }, { threshold: 0.2 }).observe(arch);
+    }
+  }
+
+  /* ---------- Sağ altta sabit "başa dön" + okuma halkası ---------- */
+  var toTop = $('#toTop'), ring = $('#toTopRing');
+  var RING = 2 * Math.PI * 22;
+  ring.style.strokeDasharray = RING;
+  function updateToTop() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    ring.style.strokeDashoffset = RING * (1 - p);
+    toTop.classList.toggle('is-on', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
 
   /* ---------- Yıl ---------- */
   $('#year').textContent = new Date().getFullYear();
