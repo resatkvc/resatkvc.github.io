@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reşat Kavcı — Senior Test Automation Engineer</title>
+  <meta name="claude:search" content="Bilingual Turkish/English personal portfolio website for a senior test automation engineer. Visitors read about AI-powered test automation, an agentic test pipeline, work experience, filterable open-source GitHub projects, skills and contact links. Clean navy and cobalt design with light/dark theme, a photo badge card and an animated terminal. Also: CV site, resume page, QA engineer portfolio." />
+  <meta name="description" content="Reşat Kavcı — LLM, Agentic AI ve MCP tabanlı mimarilerle yazılım test süreçlerini yeniden tasarlayan Senior Test Automation Engineer. Mobil, web, API ve performans test otomasyonu." />
+  <meta name="author" content="Reşat Kavcı" />
+  <meta name="theme-color" content="#0E1A2B" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reşat Kavcı — Senior Test Automation Engineer" />
+  <meta property="og:description" content="AI-powered test automation: LLM, AI Agents & MCP. Mobile, Web, API & Performance testing." />
+  <meta property="og:image" content="assets/img/resat-kavci.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script>
+    // Tema ve dil tercihini sayfa çizilmeden uygula (titreme olmasın)
+    (function () {
+      try {
+        var t = localStorage.getItem('rk-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('rk-lang');
+        if (l) document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Reşat Kavcı",
+    "jobTitle": "Senior Test Automation Engineer",
+    "telephone": "+90 538 577 86 10",
+    "email": "mailto:kavciresat@gmail.com",
+    "worksFor": { "@type": "Organization", "name": "iyzico" },
+    "address": { "@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR" },
+    "sameAs": [
+      "https://github.com/resatkvc",
+      "https://www.linkedin.com/in/kavci/",
+      "https://medium.com/@kavciresat"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="Reşat Kavcı">
+        <span class="brand-mark">RK</span>
+        <span class="brand-name">Reşat Kavcı</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Ana menü">
+        <a href="#about" data-i18n="nav.about">Hakkımda</a>
+        <a href="#pipeline" data-i18n="nav.pipeline">Yaklaşım</a>
+        <a href="#experience" data-i18n="nav.experience">Deneyim</a>
+        <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="#contact" class="nav-cta" data-i18n="nav.contact">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="pill-toggle" id="langToggle" aria-label="Dil değiştir / Change language">
+          <span data-lang="tr">TR</span><span data-lang="en">EN</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Tema değiştir">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="dot-live"></span>
+            <span data-i18n="hero.eyebrow">Senior Test Automation Engineer · iyzico</span>
+          </p>
+          <h1 class="hero-title reveal" id="heroTitle" data-i18n-html="hero.title">
+            Yazılım testini <em class="rot">yapay zekâ</em> ile yeniden tasarlıyorum.
+          </h1>
+          <p class="hero-lead reveal" data-i18n="hero.lead">
+            LLM, AI Agent ve MCP tabanlı mimarilerle uygulamaları kendi kendine keşfeden, senaryo üreten, koşan ve hatalarını analiz eden otonom test sistemleri geliştiriyorum. Mobil, web, API ve performans testinde 7+ yıllık deneyim.
+          </p>
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.cta1">Projelerimi incele</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Benimle iletişime geç</a>
+          </div>
+          <ul class="hero-meta reveal">
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span data-i18n="hero.loc">İstanbul, Türkiye</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              <span>TR · EN</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <figure class="badge">
+            <div class="badge-top">
+              <span class="badge-chip mono">QA-ID · RK-1989</span>
+              <span class="badge-status mono"><i></i> <span data-i18n="hero.status">ÇALIŞIYOR</span></span>
+            </div>
+            <div class="badge-photo">
+              <img src="assets/img/resat-kavci.jpg" alt="Reşat Kavcı portre fotoğrafı" width="1000" height="1103" />
+            </div>
+            <figcaption class="badge-foot">
+              <strong>Reşat Kavcı</strong>
+              <span>Senior Test Automation Engineer</span>
+            </figcaption>
+          </figure>
+
+          <div class="terminal" aria-label="AI agent test koşumu animasyonu">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <em class="mono">scouttest — agent run</em>
+            </div>
+            <ol class="terminal-body mono" id="termBody">
+              <li data-step><b class="st"></b><span data-i18n="term.1">Uygulama keşfediliyor</span><small>explore</small></li>
+              <li data-step><b class="st"></b><span data-i18n="term.2">Locator'lar tespit ediliyor</span><small>locate</small></li>
+              <li data-step><b class="st"></b><span data-i18n="term.3">Senaryolar üretiliyor</span><small>generate</small></li>
+              <li data-step><b class="st"></b><span data-i18n="term.4">Android · iOS koşumu</span><small>execute</small></li>
+              <li data-step><b class="st"></b><span data-i18n="term.5">Hata analizi & düzeltme</span><small>heal</small></li>
+              <li data-step><b class="st"></b><span data-i18n="term.6">Kapsam boşlukları raporlandı</span><small>report</small></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="wrap">
+        <dl class="stats reveal">
+          <div class="stat">
+            <dt><span class="count" data-to="7">0</span>+</dt>
+            <dd data-i18n="stats.years">yıl test & otomasyon</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="count" data-to="4">0</span></dt>
+            <dd data-i18n="stats.platforms">platform: Web · Mobil · TV · API</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="count" data-to="6500" data-format="1">0</span>+</dt>
+            <dd data-i18n="stats.support">firmaya teknik destek & eğitim</dd>
+          </div>
+          <div class="stat">
+            <dt><span class="count" data-to="26">0</span></dt>
+            <dd data-i18n="stats.repos">açık kaynak GitHub reposu</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Company marquee -->
+    <section class="companies" aria-label="Çalıştığım şirketler">
+      <div class="wrap companies-inner">
+        <p class="mono companies-label" data-i18n="companies.label">// birlikte çalıştığım ekipler</p>
+        <ul>
+          <li>iyzico</li>
+          <li>Digiturk beIN Media Group</li>
+          <li>Tekhnelogos</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker mono">01 — <span data-i18n="about.kicker">Hakkımda</span></p>
+          <h2 class="section-title" data-i18n-html="about.title">Kaliteyi bir aşama değil, <em>sistem</em> olarak kuruyorum.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">Teknik destekten başlayıp QA ekip liderliğine, oradan yapay zekâ destekli test mimarilerine uzanan bir yolculuğum var. Bugün iyzico'da Consumer ve Merchant mobil uygulamalarının otomasyon altyapısını geliştiriyor; LLM ve AI Agent'larla test sürecinin kendisini otomatikleştiriyorum.</p>
+            <p data-i18n="about.p2">Ölçeklenebilir otomasyon altyapılarını DevOps pratikleri, CI/CD ve Docker ile kuruyor; Prometheus, Grafana ve Zipkin ile gözlemlenebilir hale getiriyorum. Teknik derinliği ekip liderliği ve ürün geliştirme deneyimiyle birleştirerek sürdürülebilir iş değeri üretmeye odaklanıyorum.</p>
+            <a class="link-arrow" href="https://medium.com/@kavciresat" target="_blank" rel="noopener">
+              <span data-i18n="about.medium">Medium'daki yazılarım</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+
+          <ul class="focus">
+            <li class="focus-card reveal">
+              <span class="focus-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 12h4M12 10v4"/></svg>
+              </span>
+              <h3 data-i18n="focus.1.t">AI destekli test</h3>
+              <p data-i18n="focus.1.d">LLM, AI Agent ve MCP sunucularıyla otonom keşif, senaryo üretimi ve otomatik hata düzeltme.</p>
+            </li>
+            <li class="focus-card reveal">
+              <span class="focus-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+              </span>
+              <h3 data-i18n="focus.2.t">Mobil otomasyon</h3>
+              <p data-i18n="focus.2.d">Java, Appium ve BDD ile Android & iOS; LambdaTest, gerçek cihazlar ve paralel koşum.</p>
+            </li>
+            <li class="focus-card reveal">
+              <span class="focus-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg>
+              </span>
+              <h3 data-i18n="focus.3.t">API & performans</h3>
+              <p data-i18n="focus.3.d">Karate, RestAssured ve Postman ile API otomasyonu; k6 ve JMeter ile yük ve stres testi.</p>
+            </li>
+            <li class="focus-card reveal">
+              <span class="focus-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>
+              </span>
+              <h3 data-i18n="focus.4.t">DevOps & gözlemlenebilirlik</h3>
+              <p data-i18n="focus.4.d">Bamboo, Jenkins, Azure DevOps ve Docker; Prometheus, Grafana, Zipkin ile metrik ve izleme.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-label="Kullandığım teknolojiler">
+      <div class="marquee-row"><div class="marquee-track">
+        <span>Agentic AI</span><span>MCP</span><span>LLM</span><span>Appium</span><span>Selenium</span><span>Playwright</span><span>Karate</span><span>Cucumber</span><span>k6</span><span>JMeter</span><span>Docker</span><span>Grafana</span>
+      </div></div>
+      <div class="marquee-row reverse"><div class="marquee-track">
+        <span>Java</span><span>TypeScript</span><span>Ruby</span><span>Python</span><span>LambdaTest</span><span>Bamboo</span><span>Jenkins</span><span>Azure DevOps</span><span>Xray</span><span>TestRail</span><span>Prometheus</span><span>Kibana</span>
+      </div></div>
+    </section>
+
+    <!-- ============ PIPELINE ============ -->
+    <section class="section section-alt" id="pipeline">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker mono">02 — <span data-i18n="pipe.kicker">Yaklaşım</span></p>
+          <h2 class="section-title" data-i18n-html="pipe.title">Agentic test hattı: <em>keşiften</em> düzeltmeye.</h2>
+          <p class="section-lead" data-i18n="pipe.lead">iyzico'da tasarladığım LLM + AI Agent + MCP mimarisi, test sürecinin her adımını uçtan uca birbirine bağlıyor. ScoutTest bu yaklaşımın üzerine kurulu.</p>
+        </header>
+
+        <ol class="pipeline" id="pipelineList">
+          <li class="pipe-step">
+            <span class="pipe-n mono">01</span>
+            <h3 data-i18n="pipe.1.t">Keşif</h3>
+            <p data-i18n="pipe.1.d">Agent uygulamayı kendi başına gezer, ekran ve akış haritasını çıkarır.</p>
+          </li>
+          <li class="pipe-step">
+            <span class="pipe-n mono">02</span>
+            <h3 data-i18n="pipe.2.t">Locator tespiti</h3>
+            <p data-i18n="pipe.2.d">UI hiyerarşisinden en kararlı locator'lar otomatik seçilir.</p>
+          </li>
+          <li class="pipe-step">
+            <span class="pipe-n mono">03</span>
+            <h3 data-i18n="pipe.3.t">Senaryo üretimi</h3>
+            <p data-i18n="pipe.3.d">Figma tasarımlarından ve akışlardan senaryolar üretilir, Xray ile senkronize edilir.</p>
+          </li>
+          <li class="pipe-step">
+            <span class="pipe-n mono">04</span>
+            <h3 data-i18n="pipe.4.t">Koşum</h3>
+            <p data-i18n="pipe.4.d">Gerçek cihazlarda ve LambdaTest üzerinde paralel olarak çalıştırılır.</p>
+          </li>
+          <li class="pipe-step">
+            <span class="pipe-n mono">05</span>
+            <h3 data-i18n="pipe.5.t">Hata analizi</h3>
+            <p data-i18n="pipe.5.d">Loglar, UI hiyerarşisi ve ekran görüntüleri toplanıp kök neden bulunur.</p>
+          </li>
+          <li class="pipe-step">
+            <span class="pipe-n mono">06</span>
+            <h3 data-i18n="pipe.6.t">Otomatik düzeltme</h3>
+            <p data-i18n="pipe.6.d">Kırılan testler onarılır, kapsam boşlukları raporlanır.</p>
+          </li>
+        </ol>
+
+        <div class="scout reveal">
+          <div class="scout-copy">
+            <span class="tag tag-accent mono" data-i18n="scout.tag">Öne çıkan · Geliştiriliyor</span>
+            <h3>ScoutTest</h3>
+            <p data-i18n="scout.d">Uygulamayı otomatik keşfeden, mevcut test senaryolarıyla karşılaştıran ve kapsam boşluklarını tespit eden AI destekli çözüm. "Neyi test etmiyoruz?" sorusuna veriyle cevap verir.</p>
+          </div>
+          <div class="scout-meter" aria-hidden="true">
+            <div class="meter-row"><span data-i18n="scout.m1">Keşfedilen ekranlar</span><i style="--w:100%"></i></div>
+            <div class="meter-row"><span data-i18n="scout.m2">Mevcut senaryolarla kapsanan</span><i style="--w:72%"></i></div>
+            <div class="meter-row gap"><span data-i18n="scout.m3">Kapsam boşluğu</span><i style="--w:28%"></i></div>
+            <p class="mono meter-note" data-i18n="scout.note">* temsili görsel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker mono">03 — <span data-i18n="exp.kicker">Deneyim</span></p>
+          <h2 class="section-title" data-i18n-html="exp.title">Destekten <em>liderliğe</em>, liderlikten AI'a.</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job-side">
+              <span class="job-date mono" data-i18n="exp.1.date">Kas 2025 — Günümüz</span>
+              <span class="job-loc" data-i18n="exp.loc.usk">Üsküdar, İstanbul</span>
+            </div>
+            <div class="job-main">
+              <h3>Senior Test Engineer <span class="at">@ iyzico</span></h3>
+              <ul>
+                <li data-i18n="exp.1.b1">iyzico Consumer ve Merchant mobil uygulamaları için Java, Appium ve BDD ile Android & iOS otomasyon framework'lerini geliştirdim.</li>
+                <li data-i18n="exp.1.b2">Uygulama keşfi, locator tespiti, senaryo üretimi, koşum, hata analizi ve otomatik düzeltmeyi birleştiren LLM, AI Agent ve MCP tabanlı otomasyon mimarisini tasarladım.</li>
+                <li data-i18n="exp.1.b3">Otomatik keşif ve kapsam boşluğu analizi yapan ScoutTest'i tasarlayıp geliştirmeye başladım; Figma tasarımlarından senaryo üreten ve Xray ile senkronize eden agent'lar geliştirdim.</li>
+                <li data-i18n="exp.1.b4">Dinamik test verisini tek noktadan sunan web tabanlı test verisi yönetim platformu ve test hatalarında tanı toplayan özel bir Android Inspector aracı geliştirdim.</li>
+                <li data-i18n="exp.1.b5">Karate BDD ile API otomasyonu; JMeter ve k6 ile performans, yük ve stres testleri yürüttüm.</li>
+              </ul>
+              <p class="chips"><span>Java</span><span>Appium</span><span>BDD</span><span>LLM</span><span>MCP</span><span>LambdaTest</span><span>Karate</span><span>k6</span><span>JMeter</span><span>Bamboo</span><span>Xray</span></p>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-side">
+              <span class="job-date mono" data-i18n="exp.2.date">Şub 2023 — Kas 2025</span>
+              <span class="job-loc" data-i18n="exp.loc.bjk">Beşiktaş, İstanbul</span>
+            </div>
+            <div class="job-main">
+              <h3>Software Test Automation Engineer <span class="at">@ Digiturk beIN Media Group</span></h3>
+              <ul>
+                <li data-i18n="exp.2.b1">Web, Mobil ve TV platformlarında QA ekiplerine liderlik ettim: planlama, iş dağılımı, takip ve performans değerlendirme.</li>
+                <li data-i18n="exp.2.b2">Test kalite standartlarını belirledim; code review, teknik inceleme ve mentorluk ile ekip yetkinliğini geliştirdim.</li>
+                <li data-i18n="exp.2.b3">Sprint, release ve regresyon süreçlerini TestRail ile yönettim; CRM ve Web migration projelerinde test stratejisini koordine ettim.</li>
+                <li data-i18n="exp.2.b4">Selenium, Ruby, Cucumber ve Karate ile web & API otomasyonu; Azure DevOps ile CI/CD akışları kurdum.</li>
+                <li data-i18n="exp.2.b5">MySQL, Oracle, MongoDB, DynamoDB ve S3 genelinde veri doğrulama, replikasyon ve senkronizasyon testleri yaptım.</li>
+              </ul>
+              <p class="chips"><span>Selenium</span><span>Ruby</span><span>Cucumber</span><span>Karate</span><span>Azure DevOps</span><span>TestRail</span><span>Kibana</span><span>AWS</span></p>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-side">
+              <span class="job-date mono" data-i18n="exp.3.date">Haz 2019 — Şub 2023</span>
+              <span class="job-loc" data-i18n="exp.loc.usk">Üsküdar, İstanbul</span>
+            </div>
+            <div class="job-main">
+              <h3>QA & Test Automation Team Lead <span class="at">@ Tekhnelogos</span></h3>
+              <ul>
+                <li data-i18n="exp.3.b1">Şirketin ilk test otomasyonu girişimini başlattım ve yönettim.</li>
+                <li data-i18n="exp.3.b2">ZetaCAD masaüstü ve web uygulamaları için manuel ve regresyon test döngülerini yürüttüm, release hazırlık kriterlerini tanımladım.</li>
+                <li data-i18n="exp.3.b3">Selenium & Python ile otomasyon suite'leri geliştirdim; paydaşlara otomatik günlük raporlama kurdum.</li>
+                <li data-i18n="exp.3.b4">Postman, SOAP ve Karate ile API testleri; ElasticSearch ile log ve kök neden analizi yaptım.</li>
+                <li data-i18n="exp.3.b5">Ekip içi ve şirket geneline yazılım testi ve otomasyon eğitimleri verdim.</li>
+              </ul>
+              <p class="chips"><span>Selenium</span><span>Python</span><span>Karate</span><span>Postman</span><span>SOAP</span><span>Jira</span><span>ElasticSearch</span></p>
+            </div>
+          </li>
+
+          <li class="job reveal">
+            <div class="job-side">
+              <span class="job-date mono" data-i18n="exp.4.date">Şub 2018 — May 2019</span>
+              <span class="job-loc" data-i18n="exp.loc.usk">Üsküdar, İstanbul</span>
+            </div>
+            <div class="job-main">
+              <h3>Senior Technical Support Specialist <span class="at">@ Tekhnelogos</span></h3>
+              <ul>
+                <li data-i18n="exp.4.b1">75 ilde 6.500+ yetkili firmaya ZetaCAD platformu için teknik destek, yerinde ziyaret ve eğitim sağladım.</li>
+                <li data-i18n="exp.4.b2">Kurumsal müşteri ihtiyaçlarını analiz edip ürün yöneticileriyle yol haritasına taşıdım.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-alt" id="projects">
+      <div class="wrap">
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker mono">04 — <span data-i18n="proj.kicker">Projeler</span></p>
+            <h2 class="section-title" data-i18n-html="proj.title">Açık kaynak <em>test</em> projeleri.</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Proje filtresi">
+            <button class="filter is-active" data-filter="all" data-i18n="proj.f.all">Tümü</button>
+            <button class="filter" data-filter="mobile" data-i18n="proj.f.mobile">Mobil</button>
+            <button class="filter" data-filter="web">Web</button>
+            <button class="filter" data-filter="api">API</button>
+            <button class="filter" data-filter="perf" data-i18n="proj.f.perf">Performans</button>
+            <button class="filter" data-filter="devops">DevOps</button>
+            <button class="filter" data-filter="security" data-i18n="proj.f.security">Güvenlik</button>
+          </div>
+        </header>
+
+        <div class="projects" id="projectGrid">
+          <article class="project project-featured reveal" data-cat="mobile">
+            <div class="project-top">
+              <span class="tag mono" data-i18n="proj.featured">Öne çıkan</span>
+              <span class="lang mono"><i style="--c:#b07219"></i>Java</span>
+            </div>
+            <h3>Appium Runtime Inspector</h3>
+            <p data-i18n="proj.p1">Appium Android testlerinde NoSuchElementException oluştuğunda devreye giren runtime inspector. Sayfa kaynağını yakalar, akıllı skorlama ile en yakın elementi bulur ve terminalde locator önerileri sunar.</p>
+            <pre class="mini-term mono" aria-hidden="true"><span class="c-err">✗ NoSuchElementException</span>
+<span class="c-dim">→ inspecting page source…</span>
+<span class="c-ok">✓ closest match</span>  id/btn_login  <span class="c-dim">(score 0.94)</span>
+  accessibility id · uiautomator · xpath</pre>
+            <p class="chips"><span>Appium</span><span>UiAutomator2</span><span>TestNG</span><span>Maven</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/Appium_Runtime_Inspector" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="devops web">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>Test Automation Monitoring Stack</h3>
+            <p data-i18n="proj.p2">Selenium testlerini Prometheus, Grafana, cAdvisor ve PushGateway ile gerçek zamanlı izleyen monitoring altyapısı.</p>
+            <p class="chips"><span>Prometheus</span><span>Grafana</span><span>Docker</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/TestAuto_MonitoringStack" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="security web">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>Secure Test Automation · ZAP</h3>
+            <p data-i18n="proj.p3">Selenium akışlarını OWASP ZAP proxy'si üzerinden geçirerek Juice Shop üzerinde güvenlik taraması yapan proje.</p>
+            <p class="chips"><span>OWASP ZAP</span><span>Selenium</span><span>Docker Compose</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/SecureTestAutomation-ZAP" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="web">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>Test Automation with DevTools</h3>
+            <p data-i18n="proj.p4">Selenium ve Chrome DevTools Protocol ile e-ticaret akışlarında network, console ve performans takibi.</p>
+            <p class="chips"><span>Selenium 4</span><span>CDP</span><span>TestNG</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/TestAutomation_with_DevTools" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="web devops">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>AutomationExercise E2E</h3>
+            <p data-i18n="proj.p5">Selenium, TestNG ve ExtentReports ile uçtan uca test; Docker üzerinde PostgreSQL doğrulaması ve Jenkins CI/CD.</p>
+            <p class="chips"><span>PostgreSQL</span><span>Jenkins</span><span>Docker</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/AutomationExercise_E2E_Projec" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="devops web">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>Test Automation · AWS Integration</h3>
+            <p data-i18n="proj.p6">Test raporlarını ve çıktılarını AWS S3'e (LocalStack ile) taşıyan, POM tabanlı web otomasyon framework'ü.</p>
+            <p class="chips"><span>AWS S3</span><span>LocalStack</span><span>ExtentReports</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/TestAutomation_Aws_Integration" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="perf">
+            <div class="project-top"><span class="lang mono"><i style="--c:#d22128"></i>JMeter</span></div>
+            <h3>n11 Search Performance Test</h3>
+            <p data-i18n="proj.p7">Arama ve listeleme akışları için parametrik JMeter + Maven performans testi; WAF korumasına karşı fallback senaryosu.</p>
+            <p class="chips"><span>JMeter</span><span>Maven</span><span>CI</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/n11-search-performance-test" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="api">
+            <div class="project-top"><span class="lang mono"><i style="--c:#b07219"></i>Java</span></div>
+            <h3>PetStore API Automation</h3>
+            <p data-i18n="proj.p8">CRUD, pozitif/negatif ve data-driven senaryolarla REST API test framework'ü; Allure raporlama.</p>
+            <p class="chips"><span>REST Assured</span><span>TestNG</span><span>Allure</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/PetStoreApiAutomation" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+
+          <article class="project reveal" data-cat="web">
+            <div class="project-top">
+              <span class="lang mono"><i style="--c:#7a8699"></i>Docs</span>
+              <span class="stars mono">★ 11</span>
+            </div>
+            <h3>Test Automation Practice Sites</h3>
+            <p data-i18n="proj.p9">Test otomasyonu öğrenen QA mühendisleri için kategorize edilmiş demo siteler listesi. Topluluk katkısına açık.</p>
+            <p class="chips"><span>UI</span><span>API</span><span data-i18n="proj.community">Topluluk</span></p>
+            <a class="project-link" href="https://github.com/resatkvc/Test_Automation_Practice_Sites" target="_blank" rel="noopener"><span data-i18n="proj.view">GitHub'da incele</span> ↗</a>
+          </article>
+        </div>
+
+        <div class="projects-more reveal">
+          <a class="btn btn-ghost" href="https://github.com/resatkvc?tab=repositories" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            <span data-i18n="proj.all">Tüm repoları gör</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker mono">05 — <span data-i18n="skills.kicker">Yetenekler</span></p>
+          <h2 class="section-title" data-i18n-html="skills.title">Araç kutum.</h2>
+        </header>
+
+        <div class="skills">
+          <div class="skill-group skill-wide reveal">
+            <h3 data-i18n="skills.g1">AI & Otonom Test</h3>
+            <p class="chips chips-lg"><span>Agentic AI</span><span>LLM</span><span>Model Context Protocol</span><span>MCP Server Development</span><span>AI Agents</span><span>Claude Code</span><span>Prompt Engineering</span><span>Autonomous Testing</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g2">Diller</h3>
+            <p class="chips"><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>Ruby</span><span>Python</span><span>SQL</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g3">Test framework'leri</h3>
+            <p class="chips"><span>Selenium</span><span>Appium</span><span>WebDriverAgent</span><span>Playwright</span><span>Cucumber</span><span>Karate</span><span>Capybara</span><span>TestNG</span><span>JUnit</span><span>BDD</span><span>POM</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g4">API & performans</h3>
+            <p class="chips"><span>Postman</span><span>SoapUI</span><span>Swagger</span><span>REST</span><span>SOAP</span><span>k6</span><span>JMeter</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g5">CI/CD & bulut</h3>
+            <p class="chips"><span>Azure DevOps</span><span>Jenkins</span><span>Bamboo</span><span>Docker</span><span>Git</span><span>GitLab</span><span>Bitbucket</span><span>LambdaTest</span><span>AWS</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g6">Gözlemlenebilirlik</h3>
+            <p class="chips"><span>Prometheus</span><span>Grafana</span><span>Zipkin</span><span>Elasticsearch</span><span>Kibana</span><span>Splunk</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g7">Veritabanları</h3>
+            <p class="chips"><span>MySQL</span><span>PostgreSQL</span><span>Oracle</span><span>MongoDB</span><span>MS SQL</span><span>DynamoDB</span><span>SQLite</span></p>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.g8">Test yönetimi</h3>
+            <p class="chips"><span>Jira</span><span>Xray</span><span>TestRail</span><span>Testiny</span><span>Confluence</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section class="section section-alt" id="education">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker mono">06 — <span data-i18n="edu.kicker">Eğitim</span></p>
+          <h2 class="section-title" data-i18n-html="edu.title">Eğitim & <em>sertifikalar</em>.</h2>
+        </header>
+
+        <div class="edu-grid">
+          <div class="edu-col reveal">
+            <div class="edu-item">
+              <span class="mono edu-year">2020</span>
+              <div>
+                <h3 data-i18n="edu.1.t">Kamu Yönetimi</h3>
+                <p data-i18n="edu.1.s">Anadolu Üniversitesi</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="mono edu-year">2017</span>
+              <div>
+                <h3 data-i18n="edu.2.t">Enerji Sistemleri Mühendisliği</h3>
+                <p data-i18n="edu.2.s">Yalova Üniversitesi</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="certs reveal">
+            <li><strong>Prompt Engineering</strong><span>Vanderbilt University</span></li>
+            <li><strong>Build AI Agents using MCP</strong><span>IBM</span></li>
+            <li><strong data-i18n="cert.adv">İleri Seviye Test Otomasyonu (46 saat)</strong><span>Projera Institute</span></li>
+            <li><strong>API Automation with RestAssured & Cucumber</strong><span data-i18n="cert.course">Kurs</span></li>
+            <li><strong>Postman & API Test Automation</strong><span data-i18n="cert.course">Kurs</span></li>
+            <li><strong>Selenium WebDriver with Java</strong><span data-i18n="cert.course">Kurs</span></li>
+            <li><strong data-i18n="cert.java">Test Mühendisleri için Java</strong><span data-i18n="cert.course">Kurs</span></li>
+            <li><strong data-i18n="cert.lead">Toplantı Yönetimi · Etkili İletişim · İnsan Yönetimi</strong><span>PDR International</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="kicker mono">07 — <span data-i18n="contact.kicker">İletişim</span></p>
+          <h2 class="contact-title" data-i18n-html="contact.title">Test süreçlerinizi <em>birlikte</em> yeniden düşünelim.</h2>
+          <p class="contact-lead" data-i18n="contact.lead">Test otomasyonu, AI destekli test mimarileri ya da QA ekip kurulumu üzerine konuşmak isterseniz bir mesaj uzağınızdayım.</p>
+
+          <div class="contact-grid">
+            <a class="c-card" href="mailto:kavciresat@gmail.com">
+              <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="c-label" data-i18n="contact.email">E-posta</span>
+              <strong>kavciresat@gmail.com</strong>
+            </a>
+            <a class="c-card" href="tel:+905385778610">
+              <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+              <span class="c-label" data-i18n="contact.phone">Telefon</span>
+              <strong>+90 538 577 86 10</strong>
+            </a>
+            <a class="c-card" href="https://wa.me/905385778610" target="_blank" rel="noopener">
+              <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></span>
+              <span class="c-label">WhatsApp</span>
+              <strong data-i18n="contact.wa">Mesaj gönder</strong>
+            </a>
+          </div>
+          <button class="copy-link" id="copyEmail" data-email="kavciresat@gmail.com">
+            <span data-i18n="contact.copy">E-postayı kopyala</span>
+          </button>
+
+          <ul class="socials">
+            <li><a href="https://www.linkedin.com/in/kavci/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/resatkvc" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li><a href="https://medium.com/@kavciresat" target="_blank" rel="noopener">Medium ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Reşat Kavcı</p>
+      <p class="mono footer-pass"><span class="ok">✓</span> <span data-i18n="footer.pass">tüm kontroller geçti</span></p>
+      <a href="#top" class="to-top" data-i18n="footer.top">Başa dön ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
