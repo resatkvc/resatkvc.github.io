@@ -12,7 +12,7 @@ LLM, AI Agent ve MCP tabanlı mimarilerle yazılım test süreçlerini yeniden t
 
 - **Agentic test hattı:** AI Agent, MCP Server ve test edilen platformlar (Android, iOS, Web, Smart TV, API, Performans) arasındaki akışı gösteren canlı mimari görseli
 - **Canlı test terminali:** Maven/TestNG çıktısı tarzında, adım adım geçen test koşumu
-- **QA mini oyunları:** Hata Avı, Flaky mi Bug mı? ve Gereksinimi Test Et; her turda rastgele değişen sorular
+- **QA mini oyunları:** AI Test Lab (LLM · Agent · MCP pipeline kurma), Hata Avı, Flaky mi Bug mı? ve Gereksinimi Test Et; her turda rastgele değişen sorular
 - **Deneyim, projeler ve yetenekler:** Zaman çizelgesi, filtrelenebilir açık kaynak projeler, marka ikonlu araç kutusu
 - **İki dil ve iki tema:** TR/EN geçişi, açık/koyu tema; tercih tarayıcıda hatırlanır
 - **Her ekrana uyumlu (responsive):** Masaüstü, tablet ve mobil

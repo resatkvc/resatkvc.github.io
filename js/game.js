@@ -33,7 +33,7 @@
       back: '← Oyunlar', finish: 'Bitir ve sonucu gör', again: '↻ Tekrar oyna', others: 'Diğer oyunlar',
       score: 'Skor', next: 'Sonraki →', seeRes: 'Sonucu gör', play: 'Oyna',
       menuK: 'Mini oyunlar', menuT: 'Bir QA gibi <em>düşün</em>.',
-      menuL: 'Üç kısa oyun, üç gerçek test becerisi. Süre yok: acele etmeden oyna, bitirince sonucunu gör.',
+      menuL: 'Dört kısa oyun, dört gerçek test becerisi. Süre yok: acele etmeden oyna, bitirince sonucunu gör.',
       found: 'Bulunan', fp: 'False +', q: 'Test', correct: 'Doğru', task: 'Görev', how: 'Nasıl oynanır',
       r100: 'Kusursuz! Senior QA gözü.', r80: "Çok iyi, regression'ı geçtin.", r50: 'Fena değil, bir sprint daha.',
       r0: "Bug'lar prod'a kaçtı… Tekrar dene!", ac: 'Kabul kriterleri',
@@ -44,7 +44,7 @@
       back: '← Games', finish: 'Finish & see results', again: '↻ Play again', others: 'Other games',
       score: 'Score', next: 'Next →', seeRes: 'See results', play: 'Play',
       menuK: 'Mini games', menuT: 'Think like a <em>QA</em>.',
-      menuL: 'Three short games, three real testing skills. No timer: take your time and see your results at the end.',
+      menuL: 'Four short games, four real testing skills. No timer: take your time and see your results at the end.',
       found: 'Found', fp: 'False +', q: 'Test', correct: 'Correct', task: 'Task', how: 'How to play',
       r100: 'Flawless! Senior QA eyes.', r80: 'Great, regression passed.', r50: 'Not bad, one more sprint.',
       r0: 'Bugs escaped to prod… Try again!', ac: 'Acceptance criteria',
@@ -55,12 +55,19 @@
   var c = function (k) { return C[L()][k]; };
 
   var ICON = {
+    ai: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
     bug: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v3M11 14h.01"/></svg>',
     flaky: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
     form: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>'
   };
 
   var META = {
+    ai: {
+      name: { tr: 'AI Test Lab', en: 'AI Test Lab' }, tag: { tr: 'AI test otomasyonu · MCP', en: 'AI test automation · MCP' },
+      desc: { tr: "LLM, agent, MCP, sürücü ve cihazı doğru bağla; pipeline'ı çalıştır, AI'ın ürettiği testi ve raporu gör.", en: 'Wire the LLM, agent, MCP, driver and device correctly, run the pipeline and see the test and report AI produces.' },
+      meta: { tr: '≈ 4 dk · 3 seviye', en: '≈ 4 min · 3 levels' }, dev: 'ai', badge: { tr: 'Öne çıkan', en: 'Featured' },
+      steps: { tr: ['Görevi ve platformu oku', 'Bileşenleri doğru yuvalara sürükle', '▶ Çalıştır: eksik ya da yanlışsa sistem hata verir'], en: ['Read the task and the platform', 'Drag the components into the right slots', '▶ Run: a missing or wrong piece throws an error'] }
+    },
     bug: {
       name: { tr: 'Hata Avı', en: 'Bug Hunt' }, tag: { tr: 'UI testi · mobil', en: 'UI testing · mobile' },
       desc: { tr: 'Ödeme ekranını kabul kriterlerine göre test et, 5 gizli hatayı yakala.', en: 'Test a checkout screen against its acceptance criteria and catch 5 hidden bugs.' },
@@ -120,13 +127,15 @@
 
   function renderMenu() {
     var h = '<header class="g-modal-head"><p class="kicker mono">' + c('menuK') + '</p><h2 class="g-modal-title">' + c('menuT') + '</h2><p class="g-modal-lead">' + c('menuL') + '</p><p class="g-note2">🔀 ' + c('note') + '</p></header><div class="g-menu">';
-    ['bug', 'flaky', 'form'].forEach(function (id, i) {
+    ['ai', 'bug', 'flaky', 'form'].forEach(function (id, i) {
       var m = META[id];
-      var art = m.dev === 'web'
+      var art = m.dev === 'ai'
+        ? '<span class="g-mini-ai"><i>🧠</i><b></b><i>🤖</i><b></b><i>🔌</i><b></b><i>📱</i></span>'
+        : m.dev === 'web'
         ? '<span class="g-mini-web"><span class="g-mini-bar"><i></i><i></i><i></i></span><span class="g-mini-runs"><i class="p"></i><i class="f"></i><i class="p"></i><i class="f"></i><i class="p"></i></span><span class="g-mini-l"></span><span class="g-mini-l s"></span></span>'
         : '<span class="g-mini-phone"><span class="g-mini-l"></span><span class="g-mini-box"></span><span class="g-mini-box"></span><span class="g-mini-btn"></span></span>';
-      h += '<button class="g-pick g-pick-' + (i + 1) + '" type="button" data-act="play" data-game="' + id + '">' +
-        '<span class="g-pick-art">' + art + '<span class="g-pick-ic">' + ICON[id] + '</span></span>' +
+      h += '<button class="g-pick g-pick-' + i + (m.badge ? ' g-pick-feat' : '') + '" type="button" data-act="play" data-game="' + id + '">' +
+        '<span class="g-pick-art">' + (m.badge ? '<span class="g-badge mono">★ ' + tx(m.badge) + '</span>' : '') + art + '<span class="g-pick-ic">' + ICON[id] + '</span></span>' +
         '<span class="g-pick-body"><span class="mono g-chip">' + tx(m.tag) + '</span>' +
         '<strong>' + tx(m.name) + '</strong><span class="g-pick-d">' + tx(m.desc) + '</span>' +
         '<span class="g-pick-f"><span class="mono">' + tx(m.meta) + '</span><span class="g-pick-go">' + c('play') + ' →</span></span></span></button>';
@@ -547,7 +556,280 @@
   };
   function en2() { return L() === 'en'; }
 
-  var GAMES = { bug: BugHunt, flaky: Flaky, form: FormTest };
+  /* ================= 4) AI TEST LAB ================= */
+  var AIT = {
+    tr: {
+      run: '▶ Çalıştır', running: 'Çalışıyor…', clear: 'Temizle', pal: 'Bileşenler', palH: 'Sürükle-bırak ya da önce karta, sonra yuvaya dokun.',
+      drop: 'buraya bırak', nextLv: 'Sonraki seviye →', lv: ['Web', 'Mobil', 'Tam sistem'], code: "AI'ın ürettiği test", resT: 'Test sonucu',
+      jira: 'Jira bug kaydı', passed: 'geçti', failed: 'kaldı', task: 'Görev', errs: 'hatalı çalıştırma', empty: ' boş: ',
+      isA: ' bir ', needs: '; bu yuvaya ', comes: ' gelmeli.', unrel: ' bu görevle ilgisiz. Görevin gerektirdiği yeteneği seç.',
+      out: 'Çıktı', fixHint: 'Yuvayı düzelt ve tekrar çalıştır.', lvDone: 'tamamlandı', lvTodo: 'tamamlanmadı', attach: '📎 ekran görüntüsü + video eklendi'
+    },
+    en: {
+      run: '▶ Run', running: 'Running…', clear: 'Clear', pal: 'Components', palH: 'Drag and drop, or tap a card and then a slot.',
+      drop: 'drop here', nextLv: 'Next level →', lv: ['Web', 'Mobile', 'Full system'], code: 'Test generated by AI', resT: 'Test result',
+      jira: 'Jira bug ticket', passed: 'passed', failed: 'failed', task: 'Task', errs: 'failed runs', empty: ' is empty: ',
+      isA: ' is a ', needs: '; this slot needs a ', comes: '.', unrel: ' is unrelated to this task. Pick the skill the task needs.',
+      out: 'Output', fixHint: 'Fix the slot and run again.', lvDone: 'completed', lvTodo: 'not completed', attach: '📎 screenshot + video attached'
+    }
+  };
+  var at = function (k) { return AIT[L()][k]; };
+  var AI_CAT = {
+    llm: 'LLM', agent: 'AI Agent', skill: 'Skill', mcp: 'MCP Server',
+    tool: { tr: 'MCP aracı', en: 'MCP tool' }, driver: { tr: 'Sürücü', en: 'Driver' }, device: { tr: 'Cihaz', en: 'Device' },
+    report: { tr: 'Rapor', en: 'Report' }, api: { tr: 'API aracı', en: 'API tool' }
+  };
+  var AI_WHY = {
+    llm: { tr: "Agent'ın düşünüp plan yapması için bir dil modeli (LLM) gerekir.", en: 'The agent needs a language model (LLM) to think and plan.' },
+    agent: { tr: 'Görevi adımlara bölüp araçları çağıracak bir AI agent gerekir.', en: 'An AI agent is needed to split the task into steps and call tools.' },
+    skill: { tr: "Agent'a bu görev için gereken yetenek (skill) takılmalı.", en: 'The agent needs the skill this task requires.' },
+    mcp: { tr: 'Agent araçlara MCP Server üzerinden erişir; köprü olmadan hiçbir araç çağrılamaz.', en: 'The agent reaches tools through an MCP server; without it no tool can be called.' },
+    tool: { tr: 'Uygulamayı sürecek bir MCP aracı seçilmeli.', en: 'An MCP tool must drive the app.' },
+    driver: { tr: 'Mobil otomasyon için platformun sürücüsü gerekir.', en: 'Mobile automation needs the platform driver.' },
+    device: { tr: 'Testin koşacağı bir cihaz ya da tarayıcı seçilmeli.', en: 'Pick a device or browser to run the test on.' },
+    report: { tr: 'Sonuçların ve bug kayıtlarının gideceği yer seçilmeli.', en: 'Pick where results and bug tickets go.' }
+  };
+  var AI_CARDS = {
+    llm: { cat: 'llm', ic: '🧠', n: 'LLM', s: 'Claude · GPT' },
+    agent: { cat: 'agent', ic: '🤖', n: 'AI Agent', s: { tr: 'planlar, araç çağırır', en: 'plans, calls tools' } },
+    mcp: { cat: 'mcp', ic: '🔌', n: 'MCP Server', s: { tr: 'araç köprüsü', en: 'tool bridge' } },
+    pw: { cat: 'tool', p: 'web', ic: '🎭', n: 'Playwright MCP', s: { tr: 'web tarayıcı', en: 'web browser' } },
+    ap: { cat: 'tool', p: 'mobile', ic: '📱', n: 'Appium MCP', s: 'iOS · Android' },
+    xcui: { cat: 'driver', p: 'ios', ic: '🍏', n: 'XCUITest', s: 'iOS driver' },
+    uia: { cat: 'driver', p: 'android', ic: '🧩', n: 'UiAutomator2', s: 'Android driver' },
+    chrome: { cat: 'device', p: 'web', ic: '🌐', n: 'Chrome', s: { tr: 'tarayıcı', en: 'browser' } },
+    sim: { cat: 'device', p: 'ios', ic: '📲', n: 'iOS Simulator', s: 'Xcode · macOS' },
+    emu: { cat: 'device', p: 'android', ic: '📟', n: 'Android Emulator', s: 'Android Studio' },
+    rep: { cat: 'report', ic: '📊', n: 'Allure + Jira', s: { tr: 'rapor ve bug kaydı', en: 'report & bug ticket' } },
+    postman: { cat: 'api', ic: '📮', n: 'Postman', s: { tr: 'API testi', en: 'API testing' } },
+    skGen: { cat: 'skill', ic: '🧪', n: { tr: 'Senaryo üretici', en: 'Test case generator' }, s: { tr: 'gereksinimden test yazar', en: 'writes tests from specs' } },
+    skHeal: { cat: 'skill', ic: '🩹', n: 'Self-healing locator', s: { tr: 'kırık locator onarır', en: 'fixes broken locators' } },
+    skImg: { cat: 'skill', ic: '🎨', n: { tr: 'Görsel üretici', en: 'Image generator' }, s: { tr: 'banner tasarlar', en: 'designs banners' } },
+    skMail: { cat: 'skill', ic: '✉️', n: { tr: 'E-posta yazarı', en: 'Email writer' }, s: { tr: 'kampanya metni yazar', en: 'writes campaign copy' } }
+  };
+  var PLAT = { web: 'Web', ios: 'iOS', android: 'Android' };
+  var AI_TASKS = {
+    web: [
+      { tr: 'Web sitesinde login akışını AI agent ile test et.', en: 'Test the website login flow with an AI agent.' },
+      { tr: 'Web sitesinde ürün arama ve filtrelemeyi AI agent ile test et.', en: 'Test product search and filters on the website with an AI agent.' },
+      { tr: 'Web sitesinde sepete ekleme akışını AI agent ile test et.', en: 'Test the add-to-cart flow on the website with an AI agent.' }
+    ],
+    mobile: [
+      { tr: '{p} uygulamasında ödeme akışını AI agent ile test et.', en: 'Test the payment flow of the {p} app with an AI agent.' },
+      { tr: '{p} uygulamasında kayıt olma akışını AI agent ile test et.', en: 'Test the sign-up flow of the {p} app with an AI agent.' },
+      { tr: '{p} uygulamasında para transferini AI agent ile test et.', en: 'Test money transfer in the {p} app with an AI agent.' }
+    ],
+    skGen: { tr: 'Yeni "fatura öde" özelliği geldi. Test senaryolarını AI üretsin, {p} üzerinde koşsun, bug varsa Jira\'ya açsın.', en: 'A new "pay bills" feature shipped. Let AI generate the test cases, run them on {p} and file any bug in Jira.' },
+    skHeal: { tr: 'Arayüz güncellendi, locator\'lar kırıldı. Testler kendini onarsın, {p} üzerinde koşsun, sonuç raporlansın.', en: 'The UI changed and locators broke. Let the tests heal themselves, run on {p} and report the results.' }
+  };
+  var pick1 = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var aiName = function (id) { return tx(AI_CARDS[id].n); };
+
+  var AiLab = {
+    mkLevel: function (n, plat, skill) {
+      var mob = plat !== 'web', cats, lock = {}, pal;
+      if (n === 0) { cats = ['llm', 'agent', 'mcp', 'tool', 'device']; lock = { llm: 1, agent: 1 }; pal = ['mcp', 'pw', 'ap', 'chrome', 'sim', 'postman']; }
+      else if (n === 1) { cats = ['llm', 'agent', 'mcp', 'tool', 'driver', 'device', 'report']; lock = { llm: 1, agent: 1, mcp: 1 }; pal = ['pw', 'ap', 'xcui', 'uia', 'chrome', 'sim', 'emu', 'rep']; }
+      else {
+        cats = ['llm', 'agent', 'skill', 'mcp', 'tool'].concat(mob ? ['driver'] : []).concat(['device', 'report']);
+        pal = ['llm', 'agent', 'mcp', 'pw', 'ap', 'xcui', 'uia', 'chrome', 'sim', 'emu', 'rep', 'postman', 'skGen', 'skHeal', 'skImg', 'skMail'];
+      }
+      var task = n === 2 ? AI_TASKS[skill] : pick1(AI_TASKS[mob ? 'mobile' : 'web']);
+      return {
+        plat: plat, skill: skill, task: task, pal: shuffle(pal), errors: 0, done: false, log: [], pass: -1, errIdx: -1, err: null,
+        slots: cats.map(function (c) { return { c: c, lock: !!lock[c], card: lock[c] ? c : null }; })
+      };
+    },
+    start: function () {
+      var last = '';
+      try { last = localStorage.getItem('rk-g-last-ai') || ''; } catch (e) {}
+      var p2 = last === 'ios' ? 'android' : last === 'android' ? 'ios' : pick1(['ios', 'android']);
+      try { localStorage.setItem('rk-g-last-ai', p2); } catch (e) {}
+      var p3 = pick1(['web', p2 === 'ios' ? 'android' : 'ios']);
+      S.L = [this.mkLevel(0, 'web'), this.mkLevel(1, p2), this.mkLevel(2, p3, pick1(['skGen', 'skHeal']))];
+      S.i = 0; S.sel = null; S.running = false; S.over = false; S.tok = {};
+    },
+    check: function (lv, sl) {
+      var en = L() === 'en', id = sl.card, catN = tx(AI_CAT[sl.c]);
+      if (!id) return '✗ ' + catN + at('empty') + tx(AI_WHY[sl.c]);
+      var cd = AI_CARDS[id], nm = aiName(id), p = PLAT[lv.plat];
+      if (cd.cat !== sl.c) return '✗ ' + nm + at('isA') + tx(AI_CAT[cd.cat]) + at('needs') + catN + at('comes');
+      if (sl.c === 'skill' && id !== lv.skill) return '✗ ' + nm + at('unrel');
+      if (cd.p && !(cd.p === lv.plat || (cd.p === 'mobile' && lv.plat !== 'web'))) {
+        if (sl.c === 'tool') return lv.plat === 'web'
+          ? (en ? '✗ Appium MCP drives mobile apps; a web test needs Playwright MCP.' : '✗ Appium MCP mobil uygulamaları sürer; web testi için Playwright MCP gerekir.')
+          : (en ? '✗ Playwright MCP drives browsers; the ' + p + ' app needs Appium MCP.' : '✗ Playwright MCP tarayıcıyı sürer; ' + p + ' uygulaması için Appium MCP gerekir.');
+        if (sl.c === 'driver') return cd.p === 'ios'
+          ? (en ? '✗ XCUITest only runs on iOS; Android needs UiAutomator2.' : "✗ XCUITest yalnızca iOS'ta çalışır; Android için UiAutomator2 gerekir.")
+          : (en ? '✗ UiAutomator2 only runs on Android; iOS needs XCUITest.' : "✗ UiAutomator2 yalnızca Android'de çalışır; iOS için XCUITest gerekir.");
+        if (sl.c === 'device') return lv.plat === 'web'
+          ? (en ? '✗ ' + nm + ' is a mobile device; a web test needs a browser (Chrome).' : '✗ ' + nm + ' bir mobil cihaz; web testi için tarayıcı (Chrome) gerekir.')
+          : lv.plat === 'ios'
+            ? (en ? '✗ An iOS app runs on the iOS Simulator (macOS + Xcode).' : "✗ iOS uygulaması iOS Simulator'da (macOS + Xcode) koşar.")
+            : (en ? '✗ An Android app runs on the Android Emulator.' : "✗ Android uygulaması Android Emulator'da koşar.");
+      }
+      return null;
+    },
+    okLine: function (lv, sl) {
+      var en = L() === 'en', id = sl.card;
+      switch (sl.c) {
+        case 'llm': return en ? '🧠 LLM analysed the task → 4-step test plan' : '🧠 LLM görevi analiz etti → 4 adımlı test planı';
+        case 'agent': return en ? '🤖 Agent took the plan and is calling tools' : '🤖 Agent planı aldı, araçları çağırıyor';
+        case 'skill': return id === 'skGen' ? (en ? '🧪 Skill: 6 test cases generated from the spec' : '🧪 Skill: gereksinimden 6 test senaryosu üretildi') : (en ? '🩹 Skill: 3 broken locators healed' : '🩹 Skill: 3 kırık locator onarıldı');
+        case 'mcp': return en ? '🔌 MCP Server connected · 14 tools discovered' : '🔌 MCP Server bağlandı · 14 araç keşfedildi';
+        case 'tool': return id === 'pw' ? '🎭 playwright.goto("/login") → fill → click → expect' : '📱 appium.tap(~payButton) → swipe → assert';
+        case 'driver': return '⚙️ ' + aiName(id) + (en ? ' session started' : ' oturumu açıldı');
+        case 'device': return id === 'chrome' ? (en ? '🌐 Chrome 131 launched' : '🌐 Chrome 131 başlatıldı') : id === 'sim' ? (en ? '📲 iPhone 16 · iOS 18 Simulator booted' : '📲 iPhone 16 · iOS 18 Simulator açıldı') : (en ? '📟 Pixel 8 · Android 15 Emulator booted' : '📟 Pixel 8 · Android 15 Emulator açıldı');
+        case 'report': return en ? '📊 Allure report published · 1 bug filed in Jira' : "📊 Allure raporu yayınlandı · Jira'ya 1 bug açıldı";
+      }
+      return '';
+    },
+    stats: function () { return S.i === 0 ? [4, 0] : S.i === 1 ? [5, 1] : [6, 1]; },
+    run: function () {
+      var lv = S.L[S.i], self = this, tok = S.tok;
+      if (S.running || lv.done) return;
+      S.running = true; S.sel = null; lv.pass = -1; lv.errIdx = -1; lv.err = null;
+      lv.log = ['$ ai-agent run --platform ' + lv.plat.toLowerCase()];
+      function step(k) {
+        if (S.tok !== tok) return;
+        if (k === lv.slots.length) {
+          var st = self.stats();
+          lv.log.push('✅ ' + (L() === 'en' ? 'Pipeline completed' : 'Pipeline tamamlandı') + ' · ' + st[0] + ' ' + at('passed') + ', ' + st[1] + ' ' + at('failed') + (st[1] ? (L() === 'en' ? ' → bug filed in Jira' : " → bug Jira'ya açıldı") : ''));
+          lv.done = true; S.running = false; self.render();
+          var o = view.querySelector('.ai-out'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        var e = self.check(lv, lv.slots[k]);
+        if (e) {
+          lv.err = e; lv.errIdx = k; lv.errors++; S.running = false;
+          lv.log.push(e); lv.log.push('✗ BUILD FAILED · ' + at('fixHint'));
+          self.render();
+          var es = view.querySelector('.ai-slot.is-err'); if (es) es.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        lv.pass = k; lv.log.push(self.okLine(lv, lv.slots[k])); self.render();
+        setTimeout(function () { step(k + 1); }, 480);
+      }
+      this.render();
+      setTimeout(function () { step(0); }, 300);
+    },
+    place: function (k, id) {
+      var lv = S.L[S.i];
+      if (S.running || lv.done) return;
+      var sl = lv.slots[k]; if (!sl || sl.lock) return;
+      lv.slots.forEach(function (o) { if (o.card === id && !o.lock) o.card = null; });
+      sl.card = id; S.sel = null; lv.pass = -1; lv.errIdx = -1; lv.err = null;
+      this.render();
+    },
+    render: function () {
+      var h = head('ai'), en = L() === 'en';
+      if (S.over) {
+        var tot = 0;
+        var rows = S.L.map(function (lv, j) {
+          tot += lv.errors;
+          return '<li class="g-sumrow ' + (lv.done ? 'ok' : 'no') + '"><span class="g-mark">' + (lv.done ? '✓' : '✗') + '</span><span>' + (j + 1) + ' · ' + at('lv')[j] + ' (' + PLAT[lv.plat] + ')</span><span class="g-sev mono">' + (lv.done ? at('lvDone') : at('lvTodo')) + '</span></li>';
+        }).join('');
+        view.innerHTML = h + '<div class="g-two">' + resultCard(tot + ' ' + at('errs')) + '<ol class="g-sumlist">' + rows + '</ol></div>';
+        return;
+      }
+      var lv = S.L[S.i];
+      var pills = '<div class="ai-lvls" role="tablist">' + at('lv').map(function (n, j) {
+        return '<button type="button" role="tab" aria-selected="' + (j === S.i) + '" data-act="lvl" data-j="' + j + '" class="' + (j === S.i ? 'is-cur' : '') + (S.L[j].done ? ' is-done' : '') + '"' + (S.running ? ' disabled' : '') + '><b>' + (S.L[j].done ? '✓' : j + 1) + '</b>' + n + '</button>';
+      }).join('') + '<span class="ai-lvh">' + (en ? 'Pick any level' : 'İstediğin seviyeyi seç') + '</span></div>';
+      var task = '<div class="g-task"><p class="mono g-task-k"><span>' + at('task') + ' ' + (S.i + 1) + '/3</span>' + PLAT[lv.plat] + '</p><p class="g-rule2">' + tx(lv.task).replace('{p}', PLAT[lv.plat]) + '</p></div>';
+      var board = lv.slots.map(function (sl, k) {
+        var cls = 'ai-slot' + (sl.card ? ' is-filled' : ' is-empty') + (sl.lock ? ' is-locked' : '') + (k <= lv.pass ? ' is-pass' : '') + (k === lv.errIdx ? ' is-err' : '') + (S.sel && !sl.lock && !lv.done ? ' is-target' : '');
+        var inner2 = sl.card
+          ? '<span class="ai-ic">' + AI_CARDS[sl.card].ic + '</span><b>' + aiName(sl.card) + '</b><small>' + tx(AI_CARDS[sl.card].s) + '</small>'
+          : '<span class="ai-q">+</span><b>' + tx(AI_CAT[sl.c]) + '</b><small>' + at('drop') + '</small>';
+        var link = k ? '<span class="ai-link' + (k <= lv.pass ? ' is-lit' : '') + (k === lv.errIdx ? ' is-broken' : '') + (S.running && k === lv.pass + 1 ? ' is-flow' : '') + '"><i></i></span>' : '';
+        return link + '<button type="button" class="' + cls + '" data-act="slot" data-k="' + k + '"><span class="ai-cat mono">' + tx(AI_CAT[sl.c]) + (sl.lock ? ' 🔒' : '') + '</span>' + inner2 + '</button>';
+      }).join('');
+      var used = lv.slots.map(function (s) { return s.card; });
+      var pal = lv.pal.filter(function (id) { return used.indexOf(id) < 0; }).map(function (id) {
+        var cd = AI_CARDS[id];
+        return '<button type="button" class="ai-chip' + (S.sel === id ? ' is-sel' : '') + '" draggable="true" data-act="card" data-card="' + id + '"><span class="ai-ic">' + cd.ic + '</span><span><b>' + aiName(id) + '</b><small>' + tx(cd.s) + '</small></span></button>';
+      }).join('');
+      var term = '<div class="ai-term mono">' + (lv.log.length ? lv.log.map(function (l) {
+        var c2 = l.charAt(0) === '$' ? 'cmd' : l.indexOf('✗') === 0 ? 'err' : l.indexOf('✅') === 0 || l.indexOf('⚠️') === 0 ? 'fin' : '';
+        return '<p class="' + c2 + '">' + esc(l) + '</p>';
+      }).join('') : '<p class="cmd">$ ai-agent run</p><p class="dim">' + (en ? '# place the components and press Run' : '# bileşenleri yerleştir ve Çalıştır\'a bas') + '</p>') + (S.running ? '<p class="cur">▍</p>' : '') + '</div>';
+      var out = '';
+      if (lv.done) {
+        var st = this.stats(), mob = lv.plat !== 'web';
+        var code = mob
+          ? '@Test\nvoid paymentFlow() {\n  var pay = driver.findElement(\n    AppiumBy.accessibilityId("pay"));\n  pay.click();\n  assertTrue(receipt.isDisplayed());\n}'
+          : "test('login', async ({ page }) => {\n  await page.goto('/login');\n  await page.fill('#email', 'qa@test.dev');\n  await page.click('#submit');\n  await expect(page).toHaveURL('/home');\n});";
+        out = '<div class="ai-out"><p class="mono g-report-h"><span class="g-dot"></span>' + at('out') + '</p><div class="ai-out-g">' +
+          '<div class="ai-oc"><p class="mono g-lbl">' + at('code') + '</p><pre class="g-log mono ai-code">' + esc(code) + '</pre></div>' +
+          '<div class="ai-oc"><p class="mono g-lbl">' + at('resT') + '</p><div class="ai-res"><b class="ok">' + st[0] + '</b><span>' + at('passed') + '</span><b class="' + (st[1] ? 'no' : 'ok') + '">' + st[1] + '</b><span>' + at('failed') + '</span></div>' +
+          '<div class="ai-resbar"><i style="flex:' + st[0] + '"></i>' + (st[1] ? '<i class="f" style="flex:' + st[1] + '"></i>' : '') + '</div><p class="ai-small mono">Allure · ' + PLAT[lv.plat] + '</p></div>' +
+          (st[1] ? '<div class="ai-oc"><p class="mono g-lbl">' + at('jira') + '</p><div class="ai-jira"><span class="mono g-key">QA-' + (214 + S.i) + '</span><b>' + (en ? 'Wrong total on the payment screen' : 'Ödeme ekranında toplam tutar yanlış') + '</b><span class="g-sev mono">' + (en ? 'Critical' : 'Kritik') + '</span><small>' + at('attach') + '</small></div></div>' : '') +
+          '</div></div>';
+      }
+      var foot = '<div class="g-foot">' + (lv.done
+        ? '<button class="btn btn-primary" type="button" data-act="next">' + (this.nextTodo() > -1 ? at('nextLv') : c('seeRes')) + '</button>'
+        : '<button class="btn btn-primary ai-run" type="button" data-act="run"' + (S.running ? ' disabled' : '') + '>' + (S.running ? at('running') : at('run')) + '</button><button class="g-link ai-clear" type="button" data-act="clear">' + at('clear') + '</button>') +
+        '<button class="g-link" type="button" data-act="finish">' + c('finish') + '</button></div>';
+      var body = pills + task + '<div class="ai-board">' + board + '</div>' +
+        (lv.done ? '' : '<p class="mono g-lbl ai-palh">' + at('pal') + ' · ' + at('palH') + '</p><div class="ai-pal">' + pal + '</div>') +
+        foot + term + out;
+      view.innerHTML = h + browser('ai-test-lab.dev/pipeline', body);
+      var tm = view.querySelector('.ai-term'); if (tm) tm.scrollTop = tm.scrollHeight;
+    },
+    nextTodo: function () {
+      for (var d = 1; d <= 3; d++) { var j = (S.i + d) % 3; if (!S.L[j].done) return j; }
+      return -1;
+    },
+    finish: function () {
+      S.tok = {}; S.running = false; S.over = true;
+      var sum = 0;
+      S.L.forEach(function (lv) { if (lv.done) sum += Math.max(40, 100 - lv.errors * 15); });
+      S.pct = Math.round(sum / 3);
+      this.render(); inner.scrollTop = 0;
+    },
+    act: function (act, t) {
+      if (S.over) return;
+      var lv = S.L[S.i];
+      if (act === 'card') { if (!S.running && !lv.done) { S.sel = S.sel === t.dataset.card ? null : t.dataset.card; this.render(); } }
+      else if (act === 'slot') {
+        var k = +t.dataset.k, sl = lv.slots[k];
+        if (S.running || lv.done || sl.lock) return;
+        if (S.sel) this.place(k, S.sel);
+        else if (sl.card) { sl.card = null; lv.pass = -1; lv.errIdx = -1; lv.err = null; this.render(); }
+      }
+      else if (act === 'run') this.run();
+      else if (act === 'clear') { if (!S.running) { lv.slots.forEach(function (s) { if (!s.lock) s.card = null; }); lv.pass = -1; lv.errIdx = -1; lv.err = null; S.sel = null; this.render(); } }
+      else if (act === 'next') { var nx = this.nextTodo(); if (nx > -1) { S.i = nx; S.sel = null; this.render(); inner.scrollTop = 0; } else this.finish(); }
+      else if (act === 'lvl') { if (!S.running) { S.i = +t.dataset.j; S.sel = null; this.render(); } }
+      else if (act === 'finish') this.finish();
+    }
+  };
+
+  /* Sürükle-bırak (masaüstü) */
+  view.addEventListener('dragstart', function (e) {
+    var t = e.target.closest && e.target.closest('[data-card]');
+    if (!t || cur !== 'ai') return;
+    e.dataTransfer.setData('text/plain', t.dataset.card); e.dataTransfer.effectAllowed = 'move';
+    S.sel = null; t.classList.add('is-drag');
+  });
+  view.addEventListener('dragover', function (e) {
+    var s = cur === 'ai' && e.target.closest && e.target.closest('.ai-slot:not(.is-locked)');
+    if (!s) return;
+    e.preventDefault(); s.classList.add('is-over');
+  });
+  view.addEventListener('dragleave', function (e) {
+    var s = e.target.closest && e.target.closest('.ai-slot'); if (s) s.classList.remove('is-over');
+  });
+  view.addEventListener('drop', function (e) {
+    var s = cur === 'ai' && e.target.closest && e.target.closest('.ai-slot:not(.is-locked)');
+    if (!s) return;
+    e.preventDefault();
+    var id = e.dataTransfer.getData('text/plain');
+    if (AI_CARDS[id]) AiLab.place(+s.dataset.k, id);
+  });
+
+  var GAMES = { ai: AiLab, bug: BugHunt, flaky: Flaky, form: FormTest };
 
   view.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
